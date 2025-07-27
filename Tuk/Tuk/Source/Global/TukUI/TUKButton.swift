@@ -32,6 +32,7 @@ struct TUKButton<Content: View>: View {
         Button(action: action) {
             content
         }
+        .buttonStyle(.plain)
         .background(backgroundColor ?? Color.clear)
         .cornerRadius(cornerRadius)
         .overlay(
