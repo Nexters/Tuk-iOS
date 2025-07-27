@@ -12,9 +12,8 @@ struct LastMeetingInputView: View {
         VStack(spacing: 0) {
             NavigationBackButton()
             
-            CreateGroupTitleSection(title: "우리들의\n마지막 만남은?", subtitle: "시간은 생각보다 빨리 지나가버리죠")
+            TUKTitleSectionView(title: "우리들의\n마지막 만남은?", subtitle: "시간은 생각보다 빨리 지나가버리죠")
                 .padding(.top, 10)
-                .padding(.horizontal, 20)
             
             Spacer().frame(height: 48)
             
@@ -32,7 +31,6 @@ struct LastMeetingInputView: View {
                 .padding(.horizontal, 20)
                 .padding(.vertical, 18)
             })
-            .padding(.horizontal, 20)
             
             Spacer()
             
@@ -58,12 +56,11 @@ struct LastMeetingInputView: View {
                 }
             }
             .padding(.bottom, 16)
-            .padding(.horizontal, 20)
             
             SkipButton()
                 .padding(.bottom, 16)
-                .padding(.horizontal, 20)
         }
+        .padding(.horizontal, 20)
     }
 }
 
