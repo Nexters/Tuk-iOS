@@ -63,9 +63,8 @@ private struct KeywordListView: View {
     
     @State private var selectedIndex: Int? = nil
 
-    init(title: String, hasAddButton: Bool = false) {
+    init(title: String) {
         self.title = title
-        self.hasAddButton = hasAddButton
     }
 
     var body: some View {
@@ -112,16 +111,6 @@ private struct KeywordListView: View {
                     }
                 }
                 
-                if hasAddButton {
-                    TUKButton(strokeColor: Color(.systemGray3), cornerRadius: 100, action: {}) {
-                        Image(systemName: "plus")
-                            .resizable()
-                            .frame(width: 14, height: 14)
-                            .foregroundColor(.black)
-                            .padding(10)
-                    }
-                }
-                
                 Spacer()
             }
             .padding(.bottom, 10)
@@ -161,16 +150,6 @@ private struct KeywordListView: View {
                         .background(
                             selectedIndex == index ? .black : .clear
                         )
-                    }
-                }
-                
-                if hasAddButton {
-                    TUKButton(strokeColor: Color(.systemGray3), cornerRadius: 100, action: {}) {
-                        Image(systemName: "plus")
-                            .resizable()
-                            .frame(width: 14, height: 14)
-                            .foregroundColor(.black)
-                            .padding(10)
                     }
                 }
                 
