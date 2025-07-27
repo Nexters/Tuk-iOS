@@ -21,7 +21,6 @@ struct NavigationBackButton: View {
                     .frame(width: 32, height: 32)
             }
             .padding(.vertical, 16)
-            .padding(.trailing, 20)
         }
     }
 }
