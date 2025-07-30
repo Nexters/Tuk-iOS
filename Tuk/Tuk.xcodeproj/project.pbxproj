@@ -6,13 +6,33 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		800273B02E3A8A9400C7383E /* CombineMoya in Frameworks */ = {isa = PBXBuildFile; productRef = 800273AF2E3A8A9400C7383E /* CombineMoya */; };
+		800273B22E3A8A9400C7383E /* Moya in Frameworks */ = {isa = PBXBuildFile; productRef = 800273B12E3A8A9400C7383E /* Moya */; };
+		800273B42E3A8A9400C7383E /* ReactiveMoya in Frameworks */ = {isa = PBXBuildFile; productRef = 800273B32E3A8A9400C7383E /* ReactiveMoya */; };
+		800273B62E3A8A9400C7383E /* RxMoya in Frameworks */ = {isa = PBXBuildFile; productRef = 800273B52E3A8A9400C7383E /* RxMoya */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		80075CC92E2B732900560335 /* Tuk.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Tuk.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		800273B82E3A8ED800C7383E /* Exceptions for "Tuk" folder in "Tuk" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 80075CC82E2B732900560335 /* Tuk */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		80075CCB2E2B732900560335 /* Tuk */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				800273B82E3A8ED800C7383E /* Exceptions for "Tuk" folder in "Tuk" target */,
+			);
 			path = Tuk;
 			sourceTree = "<group>";
 		};
@@ -23,16 +43,28 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				800273B22E3A8A9400C7383E /* Moya in Frameworks */,
+				800273B02E3A8A9400C7383E /* CombineMoya in Frameworks */,
+				800273B62E3A8A9400C7383E /* RxMoya in Frameworks */,
+				800273B42E3A8A9400C7383E /* ReactiveMoya in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		800273AE2E3A8A9400C7383E /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		80075CC02E2B732900560335 = {
 			isa = PBXGroup;
 			children = (
 				80075CCB2E2B732900560335 /* Tuk */,
+				800273AE2E3A8A9400C7383E /* Frameworks */,
 				80075CCA2E2B732900560335 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -65,6 +97,10 @@
 			);
 			name = Tuk;
 			packageProductDependencies = (
+				800273AF2E3A8A9400C7383E /* CombineMoya */,
+				800273B12E3A8A9400C7383E /* Moya */,
+				800273B32E3A8A9400C7383E /* ReactiveMoya */,
+				800273B52E3A8A9400C7383E /* RxMoya */,
 			);
 			productName = Tuk;
 			productReference = 80075CC92E2B732900560335 /* Tuk.app */;
@@ -94,6 +130,9 @@
 			);
 			mainGroup = 80075CC02E2B732900560335;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				805103052E37AAC700EF2E2B /* XCRemoteSwiftPackageReference "Moya" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 80075CCA2E2B732900560335 /* Products */;
 			projectDirPath = "";
@@ -249,11 +288,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Tuk/Tuk.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = QRPAUP59QL;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Tuk/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -277,11 +318,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Tuk/Tuk.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = QRPAUP59QL;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Tuk/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -322,6 +365,40 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		805103052E37AAC700EF2E2B /* XCRemoteSwiftPackageReference "Moya" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Moya/Moya.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 15.0.3;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		800273AF2E3A8A9400C7383E /* CombineMoya */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 805103052E37AAC700EF2E2B /* XCRemoteSwiftPackageReference "Moya" */;
+			productName = CombineMoya;
+		};
+		800273B12E3A8A9400C7383E /* Moya */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 805103052E37AAC700EF2E2B /* XCRemoteSwiftPackageReference "Moya" */;
+			productName = Moya;
+		};
+		800273B32E3A8A9400C7383E /* ReactiveMoya */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 805103052E37AAC700EF2E2B /* XCRemoteSwiftPackageReference "Moya" */;
+			productName = ReactiveMoya;
+		};
+		800273B52E3A8A9400C7383E /* RxMoya */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 805103052E37AAC700EF2E2B /* XCRemoteSwiftPackageReference "Moya" */;
+			productName = RxMoya;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 80075CC12E2B732900560335 /* Project object */;
 }
