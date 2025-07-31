@@ -10,7 +10,7 @@ import SwiftUI
 struct GroupKeywordInputView: View {
     var body: some View {
         VStack() {
-            NavigationBackButton()
+            TUKNavigationCancelBar()
             
             TUKTitleSectionView(title: "마지막으로\n모임에 대해 알려주세요",
                                     subtitle: "만남을 가지면 주로 무엇을 하나요?")
