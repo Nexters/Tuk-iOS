@@ -13,9 +13,9 @@ struct InvitationManagerView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            TUKNavigationBackBar(title: "초대장 보관함")
+            TUKNavigationBackBar(title: "받은 초대장")
 
-            TUKTabBar(tabs: tabs, selectedTab: $selectedIndex)
+            TUKTabBar(tabs: tabs, selectedIndex: $selectedIndex)
                 .padding(.top, 19)
 
             Spacer()
