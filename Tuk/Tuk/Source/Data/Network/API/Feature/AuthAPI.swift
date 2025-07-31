@@ -10,7 +10,7 @@ import Moya
 
 enum AuthAPI {
     case appleLogin(request: AppleLoginRequestDTO)
-    case refreshToken(request: RefreshTokenRequest)
+    case refreshToken(request: RefreshTokenRequestDTO)
 }
 
 extension AuthAPI: TukTargetType {
