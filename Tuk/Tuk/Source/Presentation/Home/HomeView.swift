@@ -14,7 +14,9 @@ struct HomeView: View {
     var body: some View {
         NavigationView {
             GeometryReader { proxy in
-                ZStack(alignment: .bottom) {
+                ZStack {
+                    HomeBackground().padding(.top, 110)
+                        
                     VStack(spacing: 0) {
                         TopBar()
                             .padding(.vertical, 16)
@@ -120,6 +122,19 @@ struct CreateGroupButton: View {
             )
         }
         .foregroundColor(.black)
+    }
+}
+
+struct HomeBackground: View {
+    var body: some View {
+        GeometryReader { geometry in
+            Image("default_home_background")
+                .resizable()
+                .scaledToFill()
+                .frame(width: geometry.size.width * 2, height: geometry.size.height * 1.2)
+                .offset(x: -geometry.size.width * 0.55)
+                .ignoresSafeArea()
+        }
     }
 }
 
