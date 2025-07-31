@@ -14,9 +14,8 @@ struct CreateGroupNameView: View {
         VStack() {
             NavigationBackButton()
 
-            CreateGroupTitleSection(title: "어떤 모임을\n만들까요?", subtitle: "기존에 쓰던 모임명이 없다면\n센스를 발휘해 보세요.")
+            TUKTitleSectionView(title: "어떤 모임을\n만들까요?", subtitle: "기존에 쓰던 모임명이 없다면\n센스를 발휘해 보세요.")
                 .padding(.top, 10)
-                .padding(.horizontal, 20)
 
             Spacer().frame(height: 48)
 
@@ -33,7 +32,6 @@ struct CreateGroupNameView: View {
             .padding(20)
             .background(Color(.systemGray6))
             .cornerRadius(15)
-            .padding(.horizontal, 20)
 
             Spacer()
             
@@ -46,9 +44,9 @@ struct CreateGroupNameView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical,16)
             }
-            .padding(.horizontal, 20)
             .padding(.bottom, 32)
         }
+        .padding(.horizontal, 20)
     }
 }
 

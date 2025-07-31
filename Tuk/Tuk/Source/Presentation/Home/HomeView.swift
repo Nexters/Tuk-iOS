@@ -19,7 +19,7 @@ struct HomeView: View {
                         TopBar()
                             .padding(.vertical, 16)
 
-                        TitleSection()
+                        HomeTitleSection()
                             .padding(.top, 20)
                             .padding(.leading, 20)
 
@@ -65,7 +65,7 @@ private struct TopBar: View {
     }
 }
 
-private struct TitleSection: View {
+private struct HomeTitleSection: View {
     var body: some View {
         HStack(alignment: .top) {
             Text("누군가 나의 연락을\n기다리고 있을지도")

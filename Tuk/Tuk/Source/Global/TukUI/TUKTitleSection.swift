@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct CreateGroupTitleSection: View {
+struct TUKTitleSectionView: View {
     let title: String
     let subtitle: String?
     
@@ -30,5 +30,5 @@ struct CreateGroupTitleSection: View {
 }
 
 #Preview {
-    CreateGroupTitleSection(title: "어떤 모임을\n만들까요?", subtitle: "기존에 쓰던 모임명이 없다면\n센스를 발휘해 보세요.")
+    TUKTitleSectionView(title: "어떤 모임을\n만들까요?", subtitle: "기존에 쓰던 모임명이 없다면\n센스를 발휘해 보세요.")
 }
