@@ -138,6 +138,37 @@ struct HomeBackground: View {
     }
 }
 
+struct JoinGroupSection: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            VStack(spacing: 24) {
+                HStack(spacing: 4) {
+                    Image(systemName: "plus")
+                    Text("모임 생성하기")
+                        .font(.system(size: 14))
+                }
+                Rectangle()
+                    .frame(height: 1)
+                    .foregroundColor(.white)
+                
+                TUKArrowCell(action: {}) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("다음 만남은 계획대로 되지 않아")
+                        Text("마지막 연락 3달 전")
+                            .font(.system(size: 12))
+                            .foregroundColor(.gray)
+                    }
+                }
+            }
+        }
+        .padding(.vertical, 24)
+        .padding(.horizontal, 20)
+        .background(Color.white.opacity(0.34))
+        .cornerRadius(20)
+        .shadow(color: Color.black.opacity(0.15), radius: 30, x: 0, y: 15)
+    }
+}
+
 #Preview {
     HomeView()
 }
