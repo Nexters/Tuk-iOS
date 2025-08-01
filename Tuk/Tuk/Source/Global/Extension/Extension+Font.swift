@@ -12,11 +12,11 @@ extension Font {
         let fontName: String
         switch weight {
         case .regular:
-            fontName = "pretendard_regular"
+            fontName = "Pretendard-Regular"
         case .medium:
-            fontName = "pretendard_medium"
+            fontName = "Pretendard-Medium"
         case .bold:
-            fontName = "pretendard_bold"
+            fontName = "Pretendard-Bold"
         }
 
         return Font.custom(fontName, size: size)
@@ -32,11 +32,11 @@ extension Font {
         let fontName: String
         switch weight {
         case .regular:
-            fontName = "noto_serif_kr_regular"
+            fontName = "NotoSerifCJKkr-Regular"
         case .medium:
-            fontName = "noto_serif_kr_medium"
+            fontName = "NotoSerifCJKkr-Medium"
         default:
-            fontName = "noto_serif_kr_medium"
+            fontName = "NotoSerifCJKkr-Medium"
         }
 
         return Font.custom(fontName, size: size)
