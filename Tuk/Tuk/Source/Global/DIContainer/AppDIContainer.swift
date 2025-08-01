@@ -66,6 +66,10 @@ class AppDIContainer: AppDIContainerInterface, ObservableObject {
         register(LoginViewModel.self) {
             LoginViewModel(loginUseCase: self.resolve())
         }
+        
+        register(HomeViewModel.self) {
+            HomeViewModel()
+        }
     }
 }
 
