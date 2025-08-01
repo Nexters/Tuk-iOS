@@ -96,7 +96,7 @@ private struct HomeTitleSection: View {
     var body: some View {
         HStack(alignment: .top) {
             Text("누군가 나의 연락을\n기다리고 있을지도")
-                .font(.system(size: 26))
+                .font(.notoSerifKR(.medium, size: 26))
                 .multilineTextAlignment(.leading)
             Spacer()
         }
@@ -107,14 +107,14 @@ private struct CreateGroupSection: View {
     var body: some View {
         VStack(spacing: 20) {
             Text("모임을 생성하고\n넌지시 만남을 제안해보세요.")
-                .font(.system(size: 16))
+                .font(.pretendard(.regular, size: 14))
                 .multilineTextAlignment(.center)
                 .foregroundColor(.gray)
             
             NavigationLink(destination: LoginView()) {
                 HStack(spacing: 4) {
                     Text("모임 생성하기")
-                        .font(.system(size: 14))
+                        .font(.pretendard(.medium, size: 13))
                         .foregroundColor(.white)
                     Image(systemName: "plus.circle.fill")
                         .foregroundColor(.white)
@@ -128,25 +128,6 @@ private struct CreateGroupSection: View {
                 )
             }
         }
-    }
-}
-
-struct CreateGroupButton: View {
-    var action: () -> Void
-    var body: some View {
-        Button(action: action) {
-            HStack(spacing: 4) {
-                Image(systemName: "plus")
-                Text("모임 생성하기")
-            }
-            .padding(.vertical, 10)
-            .padding(.horizontal, 20)
-            .overlay(
-                RoundedRectangle(cornerRadius: 20)
-                    .stroke(Color.gray, lineWidth: 1)
-            )
-        }
-        .foregroundColor(.black)
     }
 }
 
@@ -169,8 +150,8 @@ struct JoinGroupSection: View {
             VStack(spacing: 24) {
                 HStack(spacing: 4) {
                     Image(systemName: "plus")
-                    Text("모임 생성하기")
-                        .font(.system(size: 14))
+                    Text("모임 생성")
+                        .font(.pretendard(.regular, size: 14))
                 }
                 Rectangle()
                     .frame(height: 1)
@@ -179,8 +160,9 @@ struct JoinGroupSection: View {
                 TUKArrowCell(action: {}) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("다음 만남은 계획대로 되지 않아")
+                            .font(.pretendard(.medium, size: 14))
                         Text("마지막 연락 3달 전")
-                            .font(.system(size: 12))
+                            .font(.pretendard(.medium, size: 12))
                             .foregroundColor(.gray)
                     }
                 }
