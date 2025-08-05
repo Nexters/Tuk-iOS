@@ -1,46 +1,49 @@
 //
-//  MeetingFrequencyInputView.swift
+//  InvitationGroupInputView.swift
 //  Tuk
 //
-//  Created by 김수민 on 7/25/25.
+//  Created by 김수민 on 8/5/25.
 //
 
 import SwiftUI
 
-struct MeetingFrequencyInputView: View {
+struct InvitationGroupInputView: View {
+    @State var selectedIndex: Int? = nil
+
     var body: some View {
         VStack() {
             TUKNavigationCancelBar()
             
-            TUKTitleSectionView(title: "앞으로 얼마나\n자주 만나면 좋을까요?", subtitle: "부담 없는 주기가 제일 오래가요")
+            TUKTitleSectionView(title: "어떤 모임에게\n넌지시 제안할까요?", subtitle: "가장 오랫동안 만나지 못한\n모임을 선택해보세요.")
                 .padding(.top, 10)
             
             Spacer().frame(height: 48)
             
-            FrequencyListView()
+            FrequencyListView(selectedIndex: $selectedIndex)
             
             Spacer()
             
             HStack(spacing: 5) {
-                TUKButton(strokeColor: Color(.systemGray3), cornerRadius: 15, action: {
-                    
-                }) {
+                TUKButton(strokeColor: Color(.systemGray3), cornerRadius: 15, action: {}) {
                     Text("이전")
                         .foregroundColor(.black)
-                        .font(.system(size: 16))
+                        .font(.pretendard(.medium, size: 16))
                         .frame(maxWidth: .infinity)
                         .padding(.vertical,16)
                 }
                 
-                TUKButton(backgroundColor: .black, cornerRadius: 15, action: {
-                    
-                }) {
+                let isNotClicked = selectedIndex == nil
+                let buttonColor = isNotClicked ? Color(.systemGray4) : Color("PrimaryColor")
+
+                TUKButton(backgroundColor: buttonColor, cornerRadius: 15, action: {}) {
                     Text("다음")
                         .foregroundColor(.white)
+                        .font(.pretendard(.bold, size: 16))
                         .font(.system(size: 16))
                         .frame(maxWidth: .infinity)
                         .padding(.vertical,16)
                 }
+                .disabled(isNotClicked)
             }
             .padding(.bottom, 16)
             
@@ -58,13 +61,12 @@ private struct Option {
 
 private struct FrequencyListView: View {
     let options: [Option] = [
-        Option(title: "한달", subtitle: "매월 만남"),
-        Option(title: "2개월", subtitle: "2개월 마다 만남"),
-        Option(title: "3개월", subtitle: "분기별 만남"),
-        Option(title: "6개월", subtitle: "6개월 마다 만남"),
+        Option(title: "가족같은 모임", subtitle: "마지막 알림 3달전"),
+        Option(title: "다음 만남은 계획대로 되지 않아", subtitle: "마지막 알림 한달 전"),
+        Option(title: "{모임명 최대 1줄 노출 초과 시 말줄임 표시 필요", subtitle: "마지막 알림 일주일 전")
     ]
 
-    @State private var selectedIndex: Int? = nil
+    @Binding var selectedIndex: Int?
 
     var body: some View {
         VStack(spacing: 15) {
@@ -91,23 +93,24 @@ private struct FrequencyListCell: View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
                 Text(option.title)
-                    .font(.system(size: 14))
+                    .font(.pretendard(.medium, size: 14))
                     .foregroundColor(.black)
                 
                 Text(option.subtitle)
-                    .font(.system(size: 12))
+                    .font(.pretendard(.regular, size: 14))
                     .foregroundColor(.gray)
             }
 
             Spacer()
 
             Image(systemName: isSelected ? "circle.inset.filled" : "circle")
-                .foregroundColor(.black)
+                .foregroundColor(.gray)
                 .font(.system(size: 24))
         }
     }
 }
 
+
 #Preview {
-    MeetingFrequencyInputView()
+    InvitationGroupInputView()
 }
