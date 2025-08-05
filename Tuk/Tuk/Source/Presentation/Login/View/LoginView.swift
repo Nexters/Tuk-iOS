@@ -26,9 +26,11 @@ struct LoginView: View {
                 TUKNavigationCancelBar()
                     .padding(.horizontal, 20)
                 
-                Text("TUK")
-                    .font(.system(size: 60, weight: .regular, design: .serif))
+                Image("tuk_title")
+                    .resizable()
+                    .frame(width: 142, height: 70)
                     .foregroundColor(.black)
+                    .padding(.top, 17)
                 
                 Spacer()
                 
@@ -38,7 +40,7 @@ struct LoginView: View {
                 Spacer()
                 
                 Text("간편하게 로그인하세요")
-                    .font(.system(size: 14))
+                    .font(.pretendard(.regular, size: 12))
                     .foregroundColor(.gray)
                     .padding(.bottom, 19)
                 
