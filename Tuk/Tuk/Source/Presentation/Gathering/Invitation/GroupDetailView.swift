@@ -17,10 +17,12 @@ struct GroupDetailView: View {
                 
                 VStack(spacing: 0) {
                     TitleSection(action: {
-                        router.push(.meetingFrequencyInput)
-                        })
+                        router.push(.meetingFrequencyInput(mode: .edit))
+                    })
                     
-                    LastNotificationSection()
+                    LastNotificationSection(action: {
+                        router.push(.invitationCreatorWithGroup)
+                    })
                         .padding(.top, 86)
                     
                     Divider()
@@ -70,6 +72,8 @@ private struct TitleSection: View {
 }
 
 private struct LastNotificationSection: View {
+    let action: () -> Void
+
     var body: some View {
         HStack(alignment: .bottom) {
             VStack(alignment: .leading) {
@@ -82,7 +86,7 @@ private struct LastNotificationSection: View {
 
             Spacer()
 
-            TUKPrimaryButton(text: "툭, 제안하기", action: {})
+            TUKPrimaryButton(text: "툭, 제안하기", action: action)
         }
     }
 }

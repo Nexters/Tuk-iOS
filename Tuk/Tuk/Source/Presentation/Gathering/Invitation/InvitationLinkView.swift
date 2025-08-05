@@ -38,6 +38,7 @@ private struct LinkContentView: View {
             HStack() {
                 TUKButton(strokeColor: .black, backgroundColor: .white, cornerRadius: 100, action: {}) {
                     Text("복사하기")
+                        .font(.pretendard(.medium, size: 14))
                         .foregroundColor(.black)
                         .padding(.horizontal, 24.5)
                         .padding(.vertical, 7)
@@ -45,6 +46,7 @@ private struct LinkContentView: View {
                 
                 TUKButton(strokeColor: .black, backgroundColor: .white, cornerRadius: 100, action: {}) {
                     Text("공유하기")
+                        .font(.pretendard(.medium, size: 14))
                         .foregroundColor(.black)
                         .padding(.horizontal, 24.5)
                         .padding(.vertical, 7)
@@ -54,7 +56,6 @@ private struct LinkContentView: View {
         .padding(.vertical, 34)
         .background(Color(.systemGray6))
         .cornerRadius(20)
-        
     }
 }
 
