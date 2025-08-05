@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct InvitationGroupInputView: View {
+    @EnvironmentObject private var router: NavigationRouter
     @State var selectedIndex: Int? = nil
 
     var body: some View {
@@ -24,18 +25,12 @@ struct InvitationGroupInputView: View {
             Spacer()
             
             HStack(spacing: 5) {
-                TUKButton(strokeColor: Color(.systemGray3), cornerRadius: 15, action: {}) {
-                    Text("이전")
-                        .foregroundColor(.black)
-                        .font(.pretendard(.medium, size: 16))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical,16)
-                }
-                
                 let isNotClicked = selectedIndex == nil
                 let buttonColor = isNotClicked ? Color(.systemGray4) : Color("PrimaryColor")
 
-                TUKButton(backgroundColor: buttonColor, cornerRadius: 15, action: {}) {
+                TUKButton(backgroundColor: buttonColor, cornerRadius: 15, action: {
+                    router.pop()
+                }) {
                     Text("다음")
                         .foregroundColor(.white)
                         .font(.pretendard(.bold, size: 16))

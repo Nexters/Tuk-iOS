@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct MeetingFrequencyInputView: View {
+    @EnvironmentObject private var router: NavigationRouter
     @State var selectedIndex: Int? = nil
     
     var body: some View {
@@ -35,7 +36,9 @@ struct MeetingFrequencyInputView: View {
                 
                 let isNotClicked = selectedIndex == nil
                 let buttonColor = isNotClicked ? Color(.systemGray4) : Color("PrimaryColor")
-                TUKButton(backgroundColor: buttonColor, cornerRadius: 15, action: {}) {
+
+                TUKButton(backgroundColor: buttonColor, cornerRadius: 15,
+                            action: {router.push(.groupKeywordInput)}) {
                     Text("다음")
                         .foregroundColor(.white)
                         .font(.pretendard(.bold, size: 16))

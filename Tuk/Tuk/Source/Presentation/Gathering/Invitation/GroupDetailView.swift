@@ -8,13 +8,17 @@
 import SwiftUI
 
 struct GroupDetailView: View {
+    @EnvironmentObject private var router: NavigationRouter
+
     var body: some View {
         NavigationView {
             VStack(spacing: 0) {
                 TUKNavigationBackBar(title: "모임 상세")
                 
                 VStack(spacing: 0) {
-                    TitleSection(action: {})
+                    TitleSection(action: {
+                        router.push(.meetingFrequencyInput)
+                        })
                     
                     LastNotificationSection()
                         .padding(.top, 86)
@@ -22,10 +26,16 @@ struct GroupDetailView: View {
                     Divider()
                         .padding(.vertical, 13)
                     
-                    InvitationSection(sendAction: {}, receiveAction: {})
+                    InvitationSection(sendAction: {
+                        router.push(.invitationManager(selectedIndex: 0))
+                    }, receiveAction: {
+                        router.push(.invitationManager(selectedIndex: 1))
+                    })
                     
-                    InviteMemberSection(action: {})
-                        .padding(.top, 30)
+                    InviteMemberSection(action: {
+                        router.push(.invitationLink)
+                    })
+                    .padding(.top, 30)
                     
                     Spacer()
                 }
@@ -39,24 +49,21 @@ private struct TitleSection: View {
     let action: () -> Void
 
     var body: some View {
-        VStack(spacing: 24) {
+        VStack(alignment: .leading, spacing: 24) {
             Text("다음만남은\n계획대로 되지 않아")
                 .font(.notoSerifKR(.medium, size: 22))
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity,  alignment: .leading)
 
-            HStack(spacing: 2) {
-                Button(action: action) {
+            Button(action: action) {
+                HStack(spacing: 2) {
                     Image("ic_setting")
                         .resizable()
                         .frame(width: 20, height: 20)
+                    Text("모임 주기 설정")
+                        .font(.pretendard(.regular, size: 14))
+                        .foregroundColor(.gray)
                 }
-
-                Text("모임 주기 설정")
-                    .font(.pretendard(.regular, size: 14))
-                    .foregroundColor(.gray)
-                    .multilineTextAlignment(.leading)
-                    .frame(maxWidth: .infinity,  alignment: .leading)
             }
         }
     }

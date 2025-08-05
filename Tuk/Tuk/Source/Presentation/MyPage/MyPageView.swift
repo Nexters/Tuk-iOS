@@ -25,13 +25,15 @@ struct MyPageView: View {
 }
 
 private struct MyInfoSection: View {
+    @EnvironmentObject private var router: NavigationRouter
+
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text("내 정보 관리")
                 .font(.pretendard(.regular, size: 14))
                 .foregroundColor(.gray)
 
-            TUKArrowCell(action: {}, iconSize: 20) {
+            TUKArrowCell(action: {router.push(.nameSetting)}, iconSize: 20) {
                 HStack() {
                     Text("이름 설정")
                         .font(.pretendard(.regular, size: 16))
@@ -41,7 +43,7 @@ private struct MyInfoSection: View {
                 .padding(.vertical, 21)
             }
             
-            TUKArrowCell(action: {}, iconSize: 20) {
+            TUKArrowCell(action: {router.push(.notificationSetting)}, iconSize: 20) {
                 HStack() {
                     Text("알림 설정")
                         .font(.pretendard(.regular, size: 16))
@@ -57,6 +59,8 @@ private struct MyInfoSection: View {
 }
 
 private struct AppInfoSection: View {
+    @EnvironmentObject private var router: NavigationRouter
+
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text("ABOUT TUK")
@@ -79,7 +83,9 @@ private struct AppInfoSection: View {
                 .padding(.vertical, 21)
             }
             
-            TUKArrowCell(action: {}, iconSize: 20) {
+            TUKArrowCell(action: {
+                router.push(.termsOfService)
+            }, iconSize: 20) {
                 HStack() {
                     Text("서비스 이용 약관")
                         .font(.pretendard(.regular, size: 16))
@@ -89,7 +95,9 @@ private struct AppInfoSection: View {
                 .padding(.vertical, 21)
             }
             
-            TUKArrowCell(action: {}, iconSize: 20) {
+            TUKArrowCell(action: {
+                router.push(.privacyPolicy)
+            }, iconSize: 20) {
                 HStack() {
                     Text("개인 정보 처리 방침")
                         .font(.pretendard(.regular, size: 16))

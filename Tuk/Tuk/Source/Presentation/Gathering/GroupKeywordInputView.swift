@@ -8,7 +8,8 @@
 import SwiftUI
 
 struct GroupKeywordInputView: View {
-    
+    @EnvironmentObject private var router: NavigationRouter
+
     var body: some View {
         VStack() {
             TUKNavigationCancelBar()
@@ -33,7 +34,9 @@ struct GroupKeywordInputView: View {
                         .padding(.vertical, 16)
                 }
                 
-                TUKButton(backgroundColor: Color("PrimaryColor"), cornerRadius: 15, action: {}) {
+                TUKButton(backgroundColor: Color("PrimaryColor"), cornerRadius: 15, action: {
+                    router.pop()
+                }) {
                     Text("생성하기")
                         .foregroundColor(.white)
                         .font(.pretendard(.medium, size: 16))

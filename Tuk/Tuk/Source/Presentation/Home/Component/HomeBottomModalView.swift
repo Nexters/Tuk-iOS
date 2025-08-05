@@ -59,6 +59,8 @@ struct HomeBottomModalView: View {
 }
 
 struct ModalContentView: View {
+    @EnvironmentObject private var router: NavigationRouter
+
     @State private var items = ["제주도 여행가서", "새벽 4시까지", "전생 이야기 나누기"]
     @State private var editingIndex: Int? = nil
 
@@ -115,7 +117,9 @@ struct ModalContentView: View {
             
             Spacer().frame(height:  UIScreen.main.bounds.height / 10)
             
-            TUKPrimaryButton(text: "툭, 찔러만 봐", action: {})
+            TUKPrimaryButton(text: "툭, 찔러만 봐", action: {
+                router.push(.invitationCreator)
+            })
             .padding(.bottom, 41)
             
             Spacer()

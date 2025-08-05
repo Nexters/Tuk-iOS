@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct InvitationCreatorView: View {
+    @EnvironmentObject private var router: NavigationRouter
+
     var body: some View {
         ZStack {
             InvitationCreatorBackground()
@@ -27,7 +29,9 @@ struct InvitationCreatorView: View {
 
                 Spacer()
                 
-                TUKButton(backgroundColor: Color("PrimaryColor"), cornerRadius: 15, action: {}) {
+                TUKButton(backgroundColor: Color("PrimaryColor"), cornerRadius: 15, action: {
+                    router.popToRoot()
+                }) {
                     Text("제안하기")
                         .padding(.vertical, 16)
                         .foregroundColor(.white)
@@ -42,6 +46,7 @@ struct InvitationCreatorView: View {
 }
 
 private struct CardContent: View {
+    @EnvironmentObject private var router: NavigationRouter
     @State var hasGroup: Bool = false
 
     var body: some View {
@@ -56,6 +61,7 @@ private struct CardContent: View {
                 }
             } else {
                 Button(action: {
+                    router.push(.invitationGroupInput)
                 }) {
                     HStack(spacing: 4) {
                         Image("ic_add_gray")

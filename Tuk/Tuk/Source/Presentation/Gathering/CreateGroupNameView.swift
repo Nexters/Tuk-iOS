@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct CreateGroupNameView: View {
+    @EnvironmentObject private var router: NavigationRouter
     @State private var inputText: String = ""
 
     var body: some View {
@@ -40,7 +41,9 @@ struct CreateGroupNameView: View {
                 TUKButton(
                     backgroundColor: buttonColor,
                     cornerRadius: 15,
-                    action: {}
+                    action: {
+                        router.push(.meetingFrequencyInput)
+                    }
                 ) {
                     Text("다음")
                         .font(.pretendard(.bold, size: 16))
