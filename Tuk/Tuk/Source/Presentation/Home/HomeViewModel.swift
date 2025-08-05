@@ -10,7 +10,6 @@ import SwiftUI
 class HomeViewModel: ObservableObject {
     // MARK: View Design
     @Published var currentOffsetY: CGFloat = 0
-    @Published var offsetY: CGFloat? = nil
     @Published var modalHeight: ModalHeight = .low
     
     // MARK: View State

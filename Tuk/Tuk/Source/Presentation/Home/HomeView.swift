@@ -9,7 +9,7 @@ import SwiftUI
 
 struct HomeView: View {
     @GestureState var dragOffset: CGFloat = 0
-    @StateObject private var viewModel: HomeViewModel
+    @StateObject var viewModel: HomeViewModel
 
     init() {
         let container = AppDIContainer.shared
@@ -27,7 +27,7 @@ struct HomeView: View {
                         TopBar()
                             .padding(.vertical, 16)
 
-                        HomeTitleSection()
+                        HomeTitleSection(isLoggedIn: $viewModel.isLoggedIn)
                             .padding(.top, 20)
                             .padding(.leading, 20)
 
@@ -47,7 +47,7 @@ struct HomeView: View {
                     }
 
                     HomeBottomModalView(modalHeight: $viewModel.modalHeight)
-                        .offset(y: viewModel.currentOffsetY + viewModel.offsetY!)
+                        .offset(y: viewModel.currentOffsetY + dragOffset)
                         .gesture(
                             DragGesture()
                                 .updating($dragOffset) { value, state, _ in
@@ -93,9 +93,11 @@ private struct TopBar: View {
 }
 
 private struct HomeTitleSection: View {
+    @Binding var isLoggedIn: Bool
+
     var body: some View {
         HStack(alignment: .top) {
-            Text("누군가 나의 연락을\n기다리고 있을지도")
+            Text(isLoggedIn ? "요즘 나의 친구들은\n어떻게 지내고 있을까요" : "누군가 나의 연락을\n기다리고 있을지도")
                 .font(.notoSerifKR(.medium, size: 26))
                 .multilineTextAlignment(.leading)
             Spacer()
@@ -157,7 +159,7 @@ struct JoinGroupSection: View {
                     .frame(height: 1)
                     .foregroundColor(.white)
                 
-                TUKArrowCell(action: {}) {
+                TUKArrowCell(action: {}, iconSize: 24) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("다음 만남은 계획대로 되지 않아")
                             .font(.pretendard(.medium, size: 14))
