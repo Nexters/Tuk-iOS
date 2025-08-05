@@ -8,10 +8,10 @@
 import SwiftUI
 
 struct TUKNavigationCancelBar: View {
-    @Environment(\.dismiss) private var dismiss
-    public let title: String
-
-    init (title: String = "") {
+    @EnvironmentObject var router: NavigationRouter
+    let title: String
+    
+    init(title: String = "") {
         self.title = title
     }
 
@@ -25,7 +25,7 @@ struct TUKNavigationCancelBar: View {
             }
 
             Button(action: {
-                dismiss()
+                router.pop()
             }) {
                 Image("ic_cancel")
                     .resizable()
