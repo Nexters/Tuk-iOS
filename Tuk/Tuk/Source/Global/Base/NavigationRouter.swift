@@ -40,13 +40,14 @@ enum Route: Hashable {
     // 모임 생성, 초대 관련
     case groupDetail
     case invitationCreator
+    case invitationCreatorWithGroup
     case invitationLink
     case invitationManager(selectedIndex: Int)
     case createGroupName
     case groupKeywordInput
     case invitationGroupInput
     case lastMeetingInput
-    case meetingFrequencyInput
+    case meetingFrequencyInput(mode: FormMode)
     case receivedInvitaionView
 }
 
@@ -72,6 +73,8 @@ extension Route {
                 .toolbar(.hidden, for: .navigationBar)
         case .invitationCreator: InvitationCreatorView()
                 .toolbar(.hidden, for: .navigationBar)
+        case .invitationCreatorWithGroup: InvitationCreatorWithGroupView()
+                .toolbar(.hidden, for: .navigationBar)
         case .invitationLink: InvitationLinkView()
                 .toolbar(.hidden, for: .navigationBar)
         case .invitationManager(let selectedIndex): InvitationManagerView(selectedIndex: selectedIndex)
@@ -84,7 +87,7 @@ extension Route {
                 .toolbar(.hidden, for: .navigationBar)
         case .lastMeetingInput: LastMeetingInputView()
                 .toolbar(.hidden, for: .navigationBar)
-        case .meetingFrequencyInput: MeetingFrequencyInputView()
+        case .meetingFrequencyInput(let mode): MeetingFrequencyInputView(mode: mode)
                 .toolbar(.hidden, for: .navigationBar)
         case .receivedInvitaionView: ReceivedInvitaionView()
                 .toolbar(.hidden, for: .navigationBar)
