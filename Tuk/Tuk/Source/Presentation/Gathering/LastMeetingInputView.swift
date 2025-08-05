@@ -15,10 +15,10 @@ struct LastMeetingInputView: View {
             TUKTitleSectionView(title: "우리들의\n마지막 만남은?", subtitle: "시간은 생각보다 빨리 지나가버리죠")
                 .padding(.top, 10)
             
-            Spacer().frame(height: 48)
+            Spacer()
+                .frame(height: 48)
             
             TUKButton(strokeColor: Color(.systemGray3), cornerRadius: 15, action: {
-                
             }, content: {
                 HStack() {
                     Text("한달 전쯤")
