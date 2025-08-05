@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct NoticificationView: View {
+struct NotificationSettingView: View {
     @State var isOn: Bool = false
 
     var body: some View {
@@ -31,5 +31,5 @@ struct NoticificationView: View {
 }
 
 #Preview {
-    NoticificationView()
+    NotificationSettingView()
 }
