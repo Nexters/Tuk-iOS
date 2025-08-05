@@ -10,18 +10,22 @@ import SwiftUI
 
 class LoginViewModel: NSObject, ObservableObject {
     @Published var didTapLoginButton: Bool = false
+    @Published var isLoginSuccess: Bool = false
 
     private let loginUseCase: LoginUseCase
-    
+
     init(loginUseCase: LoginUseCase) {
         self.loginUseCase = loginUseCase
     }
-    
+
     func tapAppleLoginButton() async {
         do {
-            let result = try await loginUseCase.appleLogin()
+            try await loginUseCase.appleLogin()
+            DispatchQueue.main.async {
+                self.isLoginSuccess = true
+            }
         } catch {
-            //TODO: 에러 처리 붙이기
+            // TODO: 에러 처리
         }
     }
 }
