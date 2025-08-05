@@ -20,7 +20,7 @@ struct CardStackView: View {
     }
 }
 
-struct CardContent: View {
+private struct CardContent: View {
     var body: some View {
         VStack() {
             Image("invitation_card_component1")
@@ -30,11 +30,11 @@ struct CardContent: View {
             Spacer()
             HStack() {
                 Text("연락이")
-                    .font(.system(size: 12))
                 Spacer()
                 Text("뜸해진 우리")
-                    .font(.system(size: 12))
             }
+            .font(.notoSerifKR(.regular, size: 12))
+            .foregroundColor(.gray)
             .padding(.horizontal, 23)
             .padding(.bottom, 13)
         }

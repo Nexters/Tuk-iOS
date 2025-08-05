@@ -71,7 +71,6 @@ private struct CardContent: View {
                 Text("연락이")
                 Spacer()
                 Text("뜸해진 우리")
-
             }
             .font(.notoSerifKR(.regular, size: 12))
             .foregroundColor(Color(.gray))

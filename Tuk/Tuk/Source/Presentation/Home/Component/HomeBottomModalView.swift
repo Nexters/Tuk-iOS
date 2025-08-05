@@ -40,7 +40,7 @@ struct HomeBottomModalView: View {
                         Spacer().frame(height:  UIScreen.main.bounds.height / 40)
                         
                         Text("툭, 찔러만 봐")
-                            .font(.system(size: 14))
+                            .font(.notoSerifKR(.regular, size: 14))
                         
                         Spacer()
                     }
@@ -65,11 +65,12 @@ struct ModalContentView: View {
     var body: some View {
         VStack(spacing: 20) {
             Text("연락이 뜸해진 우리")
-                .font(.system(size: 16))
+                .font(.notoSerifKR(.regular, size: 16))
 
             ForEach(items.indices, id: \.self) { index in
                 if editingIndex == index {
                     TextField("직접 입력", text: $items[index])
+                        .font(.notoSerifKR(.bold, size: 16))
                         .fixedSize(horizontal: true, vertical: false)
                         .padding(.horizontal, 31.5)
                         .padding(.vertical, 15)
@@ -90,6 +91,7 @@ struct ModalContentView: View {
                             
                             
                             Text(items[index])
+                                .font(.notoSerifKR(.bold, size: 16))
                                 .foregroundColor(.black)
                         }
                         .padding(.horizontal, 28.5)
@@ -109,24 +111,11 @@ struct ModalContentView: View {
             }
 
             Text("어때")
-                .font(.system(size: 16))
+                .font(.notoSerifKR(.regular, size: 16))
             
             Spacer().frame(height:  UIScreen.main.bounds.height / 10)
             
-            HStack(spacing: 4) {
-                Text("툭, 찔러만 봐")
-                    .font(.system(size: 14))
-                    .foregroundColor(.white)
-                Image(systemName: "arrow.right.circle.fill")
-                    .foregroundColor(.white)
-                    .frame(width: 16, height: 16)
-            }
-            .padding(.vertical, 8)
-            .padding(.horizontal, 10)
-            .background(
-                Color("PrimaryColor")
-            )
-            .cornerRadius(100)
+            TUKPrimaryButton(text: "툭, 찔러만 봐", action: {})
             .padding(.bottom, 41)
             
             Spacer()
