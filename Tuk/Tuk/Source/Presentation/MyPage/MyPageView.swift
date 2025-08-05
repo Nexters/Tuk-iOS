@@ -8,6 +8,9 @@
 import SwiftUI
 
 struct MyPageView: View {
+    @State private var isShowingAlert = false
+    @State private var showWithdrawAlert = false
+
     var body: some View {
         VStack(spacing: 0) {
             TUKNavigationBackBar(title: "마이 페이지")
@@ -16,11 +19,32 @@ struct MyPageView: View {
                     .background(.white)
                 AppInfoSection()
                     .background(.white)
-                LogoutSection()
+                LogoutSection(isLogout: $isShowingAlert, isWithdraw: $showWithdrawAlert)
                     .background(.white)
             }
             .background(Color(.systemGray6))
         }
+        .alert("정말 로그아웃하시겠습니까?", isPresented: $isShowingAlert) {
+            Button("취소", role: .cancel) { }
+            Button("로그아웃", role: .destructive) {
+                performLogout()
+            }
+        }
+        .alert("정말 탈퇴하시겠습니까?\n이 작업은 되돌릴 수 없습니다.", isPresented: $showWithdrawAlert) {
+            Button("취소", role: .cancel) { }
+            Button("탈퇴하기", role: .destructive) {
+                performWithdrawal()
+            }
+        }
+    }
+
+    private func performLogout() {
+        // TODO: 로그아웃 처리 로직
+        print("로그아웃 되었습니다.")
+    }
+    private func performWithdrawal() {
+        // TODO: 탈퇴 로직 처리
+        // 서버 API 탈퇴 호출, 인증 삭제, 라우팅 초기화 등
     }
 }
 
@@ -67,7 +91,10 @@ private struct AppInfoSection: View {
                 .font(.pretendard(.regular, size: 14))
                 .foregroundColor(.gray)
 
-            TUKArrowCell(action: {}) {
+            TUKArrowCell(action: {
+//                let appStoreURL = URL(string: "https://apps.apple.com/kr/app/id<APP_ID>")!
+//                UIApplication.shared.open(appStoreURL)
+            }) {
                 HStack(spacing: 5) {
                     Text("앱 버전")
                         .font(.pretendard(.regular, size: 16))
@@ -113,9 +140,14 @@ private struct AppInfoSection: View {
 }
 
 private struct LogoutSection: View {
+    @Binding var isLogout: Bool
+    @Binding var isWithdraw: Bool
+
     var body: some View {
         VStack() {
-            TUKArrowCell(action: {}, iconSize: 20) {
+            TUKArrowCell(action: {
+                isLogout = true
+            }, iconSize: 20) {
                 HStack() {
                     Text("로그아웃")
                         .font(.pretendard(.regular, size: 16))
@@ -127,7 +159,9 @@ private struct LogoutSection: View {
 
             Spacer()
             
-            Button(action: {}) {
+            Button(action: {
+                isWithdraw = true
+            }) {
                 Text("탈퇴하기")
                     .font(.pretendard(.regular, size: 14))
                     .foregroundColor(.gray)
