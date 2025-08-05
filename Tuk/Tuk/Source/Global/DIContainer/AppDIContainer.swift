@@ -55,12 +55,16 @@ class AppDIContainer: AppDIContainerInterface, ObservableObject {
             DefaultAPIClient()
         }
         
+        register(TokenManager.self) {
+            TokenManager()
+        }
+        
         register(LoginRepository.self) {
             LoginRepository(apiClient: self.resolve())
         }
         
         register(LoginUseCase.self) {
-            LoginUseCase(repository: self.resolve())
+            LoginUseCase(repository: self.resolve(), tokenManager: self.resolve())
         }
         
         register(LoginViewModel.self) {
