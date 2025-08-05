@@ -13,7 +13,7 @@ struct InvitationGroupInputView: View {
 
     var body: some View {
         VStack() {
-            TUKNavigationCancelBar()
+            TUKNavigationCancelBar(cancelActionType: .pop)
             
             TUKTitleSectionView(title: "어떤 모임에게\n넌지시 제안할까요?", subtitle: "가장 오랫동안 만나지 못한\n모임을 선택해보세요.")
                 .padding(.top, 10)

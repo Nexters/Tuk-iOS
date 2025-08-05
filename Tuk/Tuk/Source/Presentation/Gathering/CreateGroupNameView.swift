@@ -14,7 +14,7 @@ struct CreateGroupNameView: View {
     var body: some View {
         NavigationView {
             VStack() {
-                TUKNavigationCancelBar()
+                TUKNavigationCancelBar(cancelActionType: .popToRoot)
                 
                 TUKTitleSectionView(title: "어떤 모임을\n만들까요?", subtitle: "기존에 쓰던 모임명이 없다면\n센스를 발휘해 보세요.")
                     .padding(.top, 10)
@@ -42,7 +42,7 @@ struct CreateGroupNameView: View {
                     backgroundColor: buttonColor,
                     cornerRadius: 15,
                     action: {
-                        router.push(.meetingFrequencyInput)
+                        router.push(.meetingFrequencyInput(mode: .create))
                     }
                 ) {
                     Text("다음")
