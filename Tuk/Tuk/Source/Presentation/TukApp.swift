@@ -9,9 +9,15 @@ import SwiftUI
 
 @main
 struct TukApp: App {
+    @StateObject var router = NavigationRouter()
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            NavigationStack(path: $router.path) {
+                HomeView()
+                    .navigationDestination(for: Route.self) { $0.view }
+            }
+            .environmentObject(router)
         }
     }
 }
