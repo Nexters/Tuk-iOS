@@ -11,16 +11,21 @@ struct TUKTitleSectionView: View {
     let title: String
     let subtitle: String?
     
+    init (title: String, subtitle: String? = nil) {
+        self.title = title
+        self.subtitle = subtitle
+    }
+
     var body: some View {
         VStack(spacing: 24) {
             Text(title)
-                .font(.system(size: 22))
+                .font(.notoSerifKR(.medium, size: 22))
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity,  alignment: .leading)
             
             if let subtitle = subtitle {
                 Text(subtitle)
-                    .font(.system(size: 14))
+                    .font(.pretendard(.regular, size: 14))
                     .foregroundColor(.gray)
                     .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity,  alignment: .leading)

@@ -13,24 +13,25 @@ struct TUKTabBar: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack {
+            HStack(spacing: 20) {
                 ForEach(tabs.indices, id: \.self) { index in
                     Button(action: {
                         selectedIndex = index
                     }) {
                         VStack(spacing: 12) {
-                            Text(tabs[index])
+                            Text("\(tabs[index]) 99+")
+                                .font(.pretendard(.medium, size: 14))
                                 .foregroundColor(selectedIndex == index ? .black : .gray)
 
                             Rectangle()
                                 .frame(height: 2)
                                 .foregroundColor(selectedIndex == index ? .black : .clear)
                         }
-                        .frame(maxWidth: .infinity)
+                        .fixedSize()
                     }
                 }
+                Spacer()
             }
-            .padding(.top, 19)
 
             Divider()
         }

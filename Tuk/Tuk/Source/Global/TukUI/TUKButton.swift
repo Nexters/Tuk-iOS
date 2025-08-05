@@ -31,17 +31,16 @@ struct TUKButton<Content: View>: View {
     var body: some View {
         Button(action: action) {
             content
+                .buttonStyle(.plain)
+                .background(backgroundColor ?? Color.clear)
+                .cornerRadius(cornerRadius)
+                .overlay(
+                    RoundedRectangle(cornerRadius: cornerRadius)
+                        .stroke(strokeColor ?? Color.clear, lineWidth: strokeColor == nil ? 0 : 1)
+                )
         }
-        .buttonStyle(.plain)
-        .background(backgroundColor ?? Color.clear)
-        .cornerRadius(cornerRadius)
-        .overlay(
-            RoundedRectangle(cornerRadius: cornerRadius)
-                .stroke(strokeColor ?? Color.clear, lineWidth: strokeColor == nil ? 0 : 1)
-        )
     }
 }
-
 
 #Preview {
     TUKButton(backgroundColor: .black, cornerRadius: 15,

@@ -9,10 +9,21 @@ import SwiftUI
 
 struct TUKNavigationCancelBar: View {
     @Environment(\.dismiss) private var dismiss
+    public let title: String
+
+    init (title: String = "") {
+        self.title = title
+    }
 
     var body: some View {
-        HStack (spacing: 5) {
-            Spacer()
+        ZStack(alignment: .trailing) {
+            HStack (spacing: 5) {
+                Spacer()
+                Text(title)
+                    .font(.pretendard(.regular, size: 14))
+                Spacer()
+            }
+
             Button(action: {
                 dismiss()
             }) {
@@ -21,10 +32,11 @@ struct TUKNavigationCancelBar: View {
                     .frame(width: 32, height: 32)
             }
             .padding(.vertical, 16)
+            .padding(.trailing, 20)
         }
     }
 }
 
 #Preview {
-    TUKNavigationCancelBar()
+    TUKNavigationCancelBar(title: "서비스 이용약관")
 }

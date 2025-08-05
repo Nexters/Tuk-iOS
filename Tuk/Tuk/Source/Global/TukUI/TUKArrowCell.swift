@@ -9,31 +9,32 @@ import SwiftUI
 
 struct TUKArrowCell<Content: View>: View {
     let action: () -> Void
+    let iconSize: Int
     let content: Content
 
     init(
         action: @escaping () -> Void,
+        iconSize: Int = 0,
         @ViewBuilder content: () -> Content = { Spacer() }
     ) {
         self.content = content()
+        self.iconSize = iconSize
         self.action = action
     }
 
     var body: some View {
-        HStack {
-            content
-
-            Spacer()
-
-            Button(action: action) {
+        Button(action: action) {
+            HStack(spacing: 0) {
+                content
+                Spacer()
                 Image("ic_arrow_right")
                     .resizable()
-                    .frame(width: 24, height: 24)
+                    .frame(width: CGFloat(iconSize), height: CGFloat(iconSize))
             }
         }
     }
 }
 
 #Preview {
-    TUKArrowCell(action: {})
+    TUKArrowCell(action: {}, iconSize: 24)
 }
