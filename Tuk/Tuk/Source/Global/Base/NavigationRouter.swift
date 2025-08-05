@@ -47,6 +47,7 @@ enum Route: Hashable {
     case invitationGroupInput
     case lastMeetingInput
     case meetingFrequencyInput
+    case receivedInvitaionView
 }
 
 extension Route {
@@ -84,6 +85,8 @@ extension Route {
         case .lastMeetingInput: LastMeetingInputView()
                 .toolbar(.hidden, for: .navigationBar)
         case .meetingFrequencyInput: MeetingFrequencyInputView()
+                .toolbar(.hidden, for: .navigationBar)
+        case .receivedInvitaionView: ReceivedInvitaionView()
                 .toolbar(.hidden, for: .navigationBar)
         }
     }

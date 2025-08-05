@@ -26,6 +26,7 @@ struct MeetingFrequencyInputView: View {
             
             HStack(spacing: 5) {
                 TUKButton(strokeColor: Color(.systemGray3), cornerRadius: 15, action: {
+                    router.pop()
                 }) {
                     Text("이전")
                         .foregroundColor(.black)

@@ -26,7 +26,9 @@ struct GroupKeywordInputView: View {
             Spacer()
             
             HStack(spacing: 5) {
-                TUKButton(strokeColor: Color(.systemGray3), cornerRadius: 15, action: {}) {
+                TUKButton(strokeColor: Color(.systemGray3), cornerRadius: 15, action: {
+                    router.pop()
+                }) {
                     Text("이전")
                         .foregroundColor(.black)
                         .font(.pretendard(.medium, size: 16))
@@ -35,7 +37,7 @@ struct GroupKeywordInputView: View {
                 }
                 
                 TUKButton(backgroundColor: Color("PrimaryColor"), cornerRadius: 15, action: {
-                    router.pop()
+                    router.popToRoot()
                 }) {
                     Text("생성하기")
                         .foregroundColor(.white)
