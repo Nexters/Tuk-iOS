@@ -7,13 +7,20 @@
 
 import SwiftUI
 
+enum FormMode {
+    case create
+    case edit
+}
+
 struct MeetingFrequencyInputView: View {
+    let mode: FormMode
+
     @EnvironmentObject private var router: NavigationRouter
     @State var selectedIndex: Int? = nil
     
     var body: some View {
         VStack() {
-            TUKNavigationCancelBar()
+            TUKNavigationCancelBar(cancelActionType: mode == .create ? .popToRoot : .pop)
             
             TUKTitleSectionView(title: "앞으로 얼마나\n자주 만나면 좋을까요?", subtitle: "부담 없는 주기가 제일 오래가요")
                 .padding(.top, 10)
@@ -25,29 +32,48 @@ struct MeetingFrequencyInputView: View {
             Spacer()
             
             HStack(spacing: 5) {
-                TUKButton(strokeColor: Color(.systemGray3), cornerRadius: 15, action: {
-                    router.pop()
-                }) {
-                    Text("이전")
-                        .foregroundColor(.black)
-                        .font(.pretendard(.medium, size: 16))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical,16)
+                switch mode {
+                case .create:
+                    TUKButton(strokeColor: Color(.systemGray3), cornerRadius: 15, action: {
+                        router.pop()
+                    }) {
+                        Text("이전")
+                            .foregroundColor(.black)
+                            .font(.pretendard(.medium, size: 16))
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical,16)
+                    }
+                case .edit:
+                    Spacer()
                 }
-                
+
                 let isNotClicked = selectedIndex == nil
                 let buttonColor = isNotClicked ? Color(.systemGray4) : Color("PrimaryColor")
-
-                TUKButton(backgroundColor: buttonColor, cornerRadius: 15,
-                            action: {router.push(.groupKeywordInput)}) {
-                    Text("다음")
-                        .foregroundColor(.white)
-                        .font(.pretendard(.bold, size: 16))
-                        .font(.system(size: 16))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical,16)
+                
+                switch mode {
+                case .create:
+                    TUKButton(backgroundColor: buttonColor, cornerRadius: 15,
+                              action: {router.push(.groupKeywordInput)}) {
+                        Text("다음")
+                            .foregroundColor(.white)
+                            .font(.pretendard(.medium, size: 16))
+                            .font(.system(size: 16))
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical,16)
+                    }
+                    .disabled(isNotClicked)
+                case .edit:
+                    TUKButton(backgroundColor: buttonColor, cornerRadius: 15,
+                              action: {router.pop()}) {
+                        Text("저장하기")
+                            .foregroundColor(.white)
+                            .font(.pretendard(.medium, size: 16))
+                            .font(.system(size: 16))
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical,16)
+                    }
+                    .disabled(isNotClicked)
                 }
-                .disabled(isNotClicked)
             }
             .padding(.bottom, 16)
         }
@@ -113,5 +139,5 @@ private struct FrequencyListCell: View {
 }
 
 #Preview {
-    MeetingFrequencyInputView()
+    MeetingFrequencyInputView(mode: .create)
 }
