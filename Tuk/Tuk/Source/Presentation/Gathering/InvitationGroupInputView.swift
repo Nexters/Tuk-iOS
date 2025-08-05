@@ -41,9 +41,6 @@ struct InvitationGroupInputView: View {
                 .disabled(isNotClicked)
             }
             .padding(.bottom, 16)
-            
-            SkipButton()
-                .padding(.bottom, 16)
         }
         .padding(.horizontal, 20)
     }

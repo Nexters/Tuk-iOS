@@ -56,9 +56,6 @@ struct LastMeetingInputView: View {
                 }
             }
             .padding(.bottom, 16)
-            
-            SkipButton()
-                .padding(.bottom, 16)
         }
         .padding(.horizontal, 20)
     }
