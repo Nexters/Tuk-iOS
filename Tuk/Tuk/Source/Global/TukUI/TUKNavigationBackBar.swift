@@ -9,7 +9,11 @@ import SwiftUI
 
 struct TUKNavigationBackBar: View {
     @Environment(\.dismiss) private var dismiss
-    public let title: String?
+    public let title: String
+
+    init (title: String = "") {
+        self.title = title
+    }
 
     var body: some View {
         HStack (spacing: 5) {
@@ -23,10 +27,8 @@ struct TUKNavigationBackBar: View {
             .padding(.vertical, 16)
             .padding(.leading, 20)
             
-            if let title = title {
-                Text(title)
-                    .font(.system(size: 18))
-            }
+            Text(title)
+                .font(.notoSerifKR(.medium, size: 18))
 
             Spacer()
         }

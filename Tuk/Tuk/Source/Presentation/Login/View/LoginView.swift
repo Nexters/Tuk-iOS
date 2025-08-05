@@ -18,48 +18,57 @@ struct LoginView: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            TUKNavigationCancelBar()
-            
-            Spacer().frame(height: 45)
-            
-            CardStackView().frame(width: 288, height: 440)
-            
-            Spacer()
-            
-            Text("간편하게 로그인하세요")
-                .font(.system(size: 14))
-                .foregroundColor(.gray)
-                .padding(.bottom, 19)
-            
-            AppleLoginButton(action: {
-                Task {
-                    await viewModel.tapAppleLoginButton()
-                }
-            })
-            .padding(.horizontal, 40)
-            
-            Spacer().frame(height: 32)
-        }.frame(maxHeight: .infinity)
+        ZStack() {
+            LoginBackground()
+                .padding(.top, 30)
+
+            VStack(spacing: 0) {
+                TUKNavigationCancelBar()
+                    .padding(.horizontal, 20)
+                
+                Image("tuk_title")
+                    .resizable()
+                    .frame(width: 142, height: 70)
+                    .foregroundColor(.black)
+                    .padding(.top, 17)
+                
+                Spacer()
+                
+                CardStackView()
+                    .padding(.top, 60)
+                
+                Spacer()
+                
+                Text("간편하게 로그인하세요")
+                    .font(.pretendard(.regular, size: 12))
+                    .foregroundColor(.gray)
+                    .padding(.bottom, 19)
+                
+                AppleLoginButton(action: {
+                    Task {
+                        await viewModel.tapAppleLoginButton()
+                    }
+                })
+                .padding(.horizontal, 40)
+                .padding(.bottom, 20)
+            }
+            .frame(maxHeight: .infinity)
+        }
     }
 }
 
-struct AppleLoginButton: View {
-    var action: () -> Void
-    
+struct LoginBackground: View {
     var body: some View {
-        Button(action: action) {
-            HStack {
-                Image(systemName: "applelogo")
-                    .foregroundColor(.white)
-                Text("Apple로 로그인")
-                    .foregroundColor(.white)
-                    .font(.system(size: 16, weight: .bold))
+        GeometryReader { geometry in
+            ZStack() {
+                Image("login_background_out_layer")
+                    .resizable()
+                    .scaledToFill()
+                Image("login_background_inner_layer")
+                    .resizable()
+                    .frame(width: 247, height: 247)
+                    .padding(.leading, geometry.size.width / 2)
             }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 14)
-            .background(Color.black)
-            .cornerRadius(12)
         }
     }
 }

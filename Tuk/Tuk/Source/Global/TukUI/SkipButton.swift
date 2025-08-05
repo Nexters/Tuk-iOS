@@ -11,7 +11,7 @@ struct SkipButton: View {
     var body: some View {
         Button(action: {}) {
             Text("건너뛰기")
-                .font(.system(size: 12))
+                .font(.pretendard(.medium, size: 12))
                 .foregroundColor(.gray)
                 .overlay(
                     Rectangle()

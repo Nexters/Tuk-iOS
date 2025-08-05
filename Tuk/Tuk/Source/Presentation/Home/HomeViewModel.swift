@@ -8,33 +8,31 @@
 import SwiftUI
 
 class HomeViewModel: ObservableObject {
-    @Published var offsetY: CGFloat? = nil
-    @Published var isModalUp: Bool = false
-
+    // MARK: View Design
+    @Published var currentOffsetY: CGFloat = 0
+    @Published var modalHeight: ModalHeight = .low
+    
+    // MARK: View State
+    @Published var isLoggedIn: Bool = true
+    
+    
     func handleDragEnded(value: DragGesture.Value, geometry: GeometryProxy) {
-        let hiddenPosition = (geometry.size.height / 8) * 7
-        let shownPosition = geometry.size.height * 2 / 7
-        let currentOffsetY = offsetY ?? hiddenPosition
-        let finalOffset = currentOffsetY + value.translation.height
-
-        let midPoint = (shownPosition + hiddenPosition) * 3 / 4
-        let downPoint = (shownPosition + hiddenPosition) / 4
-
-        offsetY = finalOffset
-
-        withAnimation(.spring(response: 0.6, dampingFraction: 0.8)) {
-            if finalOffset < midPoint && value.translation.height < 0 {
-                offsetY = shownPosition
-                isModalUp = true
-            } else if finalOffset > downPoint && value.translation.height > 0 {
-                offsetY = hiddenPosition
-                isModalUp = false
-            }
+        let dragThreshold = geometry.size.height * 0.2
+        if value.translation.height < -dragThreshold {
+            modalHeight = .middle
+        } else if value.translation.height > dragThreshold {
+            modalHeight = .low
         }
     }
 
-    func currentOffset(geometry: GeometryProxy, dragOffset: CGFloat) -> CGFloat {
-        let hiddenPosition = (geometry.size.height / 8) * 7
-        return (offsetY ?? hiddenPosition) + dragOffset
+    func calculateNextModalHeight(from current: ModalHeight, translation: CGFloat, geometry: GeometryProxy) -> ModalHeight {
+        let threshold = geometry.size.height * 0.15
+        if translation < -threshold {
+            return .middle
+        } else if translation > threshold {
+            return .low
+        } else {
+            return current
+        }
     }
 }

@@ -2,10 +2,26 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>Information Property List</key>
+	<string></string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
-		<key>NSAllowsArbitraryLoads</key>
-		<true/>
+		<key>NSExceptionDomains</key>
+		<dict>
+			<key>110.165.16.227</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+			</dict>
+		</dict>
 	</dict>
+	<key>UIAppFonts</key>
+	<array>
+		<string>pretendard_regular.otf</string>
+		<string>pretendard_medium.otf</string>
+		<string>pretendard_bold.otf</string>
+		<string>noto_serif_kr_medium.otf</string>
+		<string>noto_serif_kr_regular.otf</string>
+	</array>
 </dict>
 </plist>
