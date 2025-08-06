@@ -25,10 +25,10 @@ extension URLProvider {
 
 public struct TukURLProvider: URLProvider {
     public var testURL: String {
-        return "http://110.165.16.227"
+        return SecretManager.serverIP!
     }
 
     public var baseURL: String {
-        return "http://110.165.16.227"
+        return SecretManager.serverIP!
     }
 }
