@@ -7,12 +7,19 @@
 
 import SwiftUI
 
-struct TUKNavigationCancelBar: View {
-    @Environment(\.dismiss) private var dismiss
-    public let title: String
+enum CancelActionType {
+    case pop
+    case popToRoot
+}
 
-    init (title: String = "") {
+struct TUKNavigationCancelBar: View {
+    @EnvironmentObject var router: NavigationRouter
+    let title: String
+    let actionType: CancelActionType
+
+    init(title: String = "", cancelActionType: CancelActionType) {
         self.title = title
+        self.actionType = cancelActionType
     }
 
     var body: some View {
@@ -25,7 +32,11 @@ struct TUKNavigationCancelBar: View {
             }
 
             Button(action: {
-                dismiss()
+                if (actionType == .pop) {
+                    router.pop()
+                } else {
+                    router.popToRoot()
+                }
             }) {
                 Image("ic_cancel")
                     .resizable()
@@ -38,5 +49,5 @@ struct TUKNavigationCancelBar: View {
 }
 
 #Preview {
-    TUKNavigationCancelBar(title: "서비스 이용약관")
+    TUKNavigationCancelBar(title: "서비스 이용약관", cancelActionType: .pop)
 }

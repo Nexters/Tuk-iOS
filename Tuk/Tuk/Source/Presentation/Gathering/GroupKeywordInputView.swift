@@ -8,10 +8,11 @@
 import SwiftUI
 
 struct GroupKeywordInputView: View {
-    
+    @EnvironmentObject private var router: NavigationRouter
+
     var body: some View {
         VStack() {
-            TUKNavigationCancelBar()
+            TUKNavigationCancelBar(cancelActionType: .popToRoot)
             
             TUKTitleSectionView(title: "마지막으로\n모임에 대해 알려주세요",
                                     subtitle: "만남을 가지면 주로 무엇을 하나요?")
@@ -25,7 +26,9 @@ struct GroupKeywordInputView: View {
             Spacer()
             
             HStack(spacing: 5) {
-                TUKButton(strokeColor: Color(.systemGray3), cornerRadius: 15, action: {}) {
+                TUKButton(strokeColor: Color(.systemGray3), cornerRadius: 15, action: {
+                    router.pop()
+                }) {
                     Text("이전")
                         .foregroundColor(.black)
                         .font(.pretendard(.medium, size: 16))
@@ -33,7 +36,9 @@ struct GroupKeywordInputView: View {
                         .padding(.vertical, 16)
                 }
                 
-                TUKButton(backgroundColor: Color("PrimaryColor"), cornerRadius: 15, action: {}) {
+                TUKButton(backgroundColor: Color("PrimaryColor"), cornerRadius: 15, action: {
+                    router.popToRoot()
+                }) {
                     Text("생성하기")
                         .foregroundColor(.white)
                         .font(.pretendard(.medium, size: 16))
@@ -42,9 +47,6 @@ struct GroupKeywordInputView: View {
                 }
             }
             .padding(.bottom, 16)
-
-            SkipButton()
-                .padding(.bottom, 16)
         }
         .padding(.horizontal, 20)
     }

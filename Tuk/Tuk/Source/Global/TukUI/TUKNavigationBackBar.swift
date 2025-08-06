@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct TUKNavigationBackBar: View {
-    @Environment(\.dismiss) private var dismiss
+    @EnvironmentObject var router: NavigationRouter
     public let title: String
 
     init (title: String = "") {
@@ -18,7 +18,7 @@ struct TUKNavigationBackBar: View {
     var body: some View {
         HStack (spacing: 5) {
             Button(action: {
-                dismiss()
+                router.pop()
             }) {
                 Image("ic_arrow_backward")
                     .resizable()

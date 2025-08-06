@@ -8,32 +8,42 @@
 import SwiftUI
 
 struct InvitationCreatorView: View {
+    @EnvironmentObject private var router: NavigationRouter
+    @State var hasGroup: Bool = false
+    
     var body: some View {
         ZStack {
             InvitationCreatorBackground()
                 .padding(.top, 30)
 
             VStack() {
-                TUKNavigationCancelBar()
+                TUKNavigationCancelBar(cancelActionType: .pop)
                     .padding(.trailing, 16)
 
-                TUKTitleSectionView(title: "가볍게 제안하고\n만남을 이어가세요")
+                TUKTitleSectionView(title: "가볍게 제안하고\n만남을 이어가세요",
+                                    subtitle: "만남 제안은 익명으로 전달돼요.\n그러니 부담 갖지 말고 제안해 보세요.")
                     .padding(.leading, 20)
 
                 Spacer()
 
-                CardContent()
+                CardContent(hasGroup: $hasGroup)
                     .frame(width: 260, height: 370)
 
                 Spacer()
-                
-                TUKButton(backgroundColor: Color("PrimaryColor"), cornerRadius: 15, action: {}) {
+
+                let isNotClicked = !hasGroup
+                let buttonColor = isNotClicked ? Color(.systemGray4) : Color("PrimaryColor")
+
+                TUKButton(backgroundColor: buttonColor, cornerRadius: 15, action: {
+                    router.popToRoot()
+                }) {
                     Text("제안하기")
                         .padding(.vertical, 16)
                         .foregroundColor(.white)
                         .font(.pretendard(.medium, size: 16))
                         .frame(maxWidth: .infinity)
                 }
+                .disabled(isNotClicked)
                 .padding(.horizontal, 10)
                 .padding(.bottom, 32)
             }
@@ -42,20 +52,31 @@ struct InvitationCreatorView: View {
 }
 
 private struct CardContent: View {
-    @State var hasGroup: Bool = false
+    @EnvironmentObject private var router: NavigationRouter
+    @Binding var hasGroup: Bool
 
     var body: some View {
         VStack(spacing: 0) {
             if (hasGroup) {
-                HStack() {
-                    Spacer()
+                HStack(alignment: .top, spacing: 8) {
                     Text("다음 만남은 계획대로\n되지 않아 친구들에게")
-                        .font(.notoSerifKR(.regular, size: 14))
-                        .multilineTextAlignment(.trailing)
-                        .foregroundColor(.gray)
+                    Button(action: {
+                        hasGroup = false
+                    }) {
+                        Image("ic_cancel")
+                            .resizable()
+                            .frame(width: 20, height: 20)
+                    }
                 }
+                .padding(8)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 10)
+                        .stroke(style: StrokeStyle(lineWidth: 1, dash: [5]))
+                        .foregroundColor(.gray)
+                )
             } else {
                 Button(action: {
+                    router.push(.invitationGroupInput)
                 }) {
                     HStack(spacing: 4) {
                         Image("ic_add_gray")
@@ -73,7 +94,6 @@ private struct CardContent: View {
                             .foregroundColor(.gray)
                     )
                 }
-                .padding(.horizontal, 15)
             }
             
             VStack(alignment: .leading, spacing: 15) {
@@ -89,7 +109,9 @@ private struct CardContent: View {
                 Text("어때")
             }
             .font(.notoSerifKR(.medium, size: 16))
+
             Spacer()
+
             HStack() {
                 Text("연락이")
                 Spacer()
@@ -97,15 +119,14 @@ private struct CardContent: View {
             }
             .font(.notoSerifKR(.regular, size: 12))
             .foregroundColor(Color(.gray))
-            .padding(.horizontal, 23)
         }
-        .padding([.vertical, .horizontal], 15)
+        .padding(15)
         .background(Color(.systemGray6))
         .cornerRadius(10)
     }
 }
 
-private struct InvitationCreatorBackground: View {
+struct InvitationCreatorBackground: View {
     var body: some View {
         GeometryReader { geometry in
             Image("invitaion_background")

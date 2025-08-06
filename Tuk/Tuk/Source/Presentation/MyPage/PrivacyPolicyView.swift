@@ -10,7 +10,7 @@ import SwiftUI
 struct PrivacyPolicyView: View {
     var body: some View {
         VStack() {
-            TUKNavigationCancelBar(title: "개인정보 처리방침")
+            TUKNavigationCancelBar(title: "개인정보 처리방침", cancelActionType: .pop)
             Spacer()
         }
     }

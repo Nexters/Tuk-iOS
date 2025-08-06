@@ -59,8 +59,9 @@ struct HomeBottomModalView: View {
 }
 
 struct ModalContentView: View {
+    @EnvironmentObject private var router: NavigationRouter
+
     @State private var items = ["제주도 여행가서", "새벽 4시까지", "전생 이야기 나누기"]
-    @State private var editingIndex: Int? = nil
 
     var body: some View {
         VStack(spacing: 20) {
@@ -68,46 +69,21 @@ struct ModalContentView: View {
                 .font(.notoSerifKR(.regular, size: 16))
 
             ForEach(items.indices, id: \.self) { index in
-                if editingIndex == index {
-                    TextField("직접 입력", text: $items[index])
-                        .font(.notoSerifKR(.bold, size: 16))
-                        .fixedSize(horizontal: true, vertical: false)
-                        .padding(.horizontal, 31.5)
-                        .padding(.vertical, 15)
-                        .background(.white)
-                        .cornerRadius(10)
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 10).stroke(Color.gray.opacity(0.5), lineWidth: 1)
-                        )
-                        .cornerRadius(10)
-                } else {
-                    ZStack(alignment: .topTrailing) {
-                        HStack(spacing: 5) {
-                            Button(action: {}) {
-                                Image(systemName: "arrow.clockwise")
-                                    .foregroundColor(.black)
-                                    .frame(width: 20, height: 20)
-                            }
-                            
-                            
-                            Text(items[index])
-                                .font(.notoSerifKR(.bold, size: 16))
-                                .foregroundColor(.black)
-                        }
-                        .padding(.horizontal, 28.5)
-                        .padding(.vertical, 15)
-                        .background(Color.gray.opacity(0.1))
-                        .cornerRadius(10)
-                        
-                        Button(action: {
-                            editingIndex = editingIndex == index ? nil : index
-                        }) {
-                            Image("ic_pencil_circle_fill")
-                                .frame(width: 24, height: 24)
-                        }
-                        .offset(x: 8, y: -8)
+                HStack(spacing: 5) {
+                    Button(action: {}) {
+                        Image(systemName: "arrow.clockwise")
+                            .foregroundColor(.black)
+                            .frame(width: 20, height: 20)
                     }
+
+                    Text(items[index])
+                        .font(.notoSerifKR(.bold, size: 16))
+                        .foregroundColor(.black)
                 }
+                .padding(.horizontal, 28.5)
+                .padding(.vertical, 15)
+                .background(Color.gray.opacity(0.1))
+                .cornerRadius(10)
             }
 
             Text("어때")
@@ -115,7 +91,9 @@ struct ModalContentView: View {
             
             Spacer().frame(height:  UIScreen.main.bounds.height / 10)
             
-            TUKPrimaryButton(text: "툭, 찔러만 봐", action: {})
+            TUKPrimaryButton(text: "툭, 찔러만 봐", action: {
+                router.push(.invitationCreator)
+            })
             .padding(.bottom, 41)
             
             Spacer()

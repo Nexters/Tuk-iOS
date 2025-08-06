@@ -8,12 +8,13 @@
 import SwiftUI
 
 struct CreateGroupNameView: View {
+    @EnvironmentObject private var router: NavigationRouter
     @State private var inputText: String = ""
 
     var body: some View {
         NavigationView {
             VStack() {
-                TUKNavigationCancelBar()
+                TUKNavigationCancelBar(cancelActionType: .popToRoot)
                 
                 TUKTitleSectionView(title: "어떤 모임을\n만들까요?", subtitle: "기존에 쓰던 모임명이 없다면\n센스를 발휘해 보세요.")
                     .padding(.top, 10)
@@ -40,7 +41,9 @@ struct CreateGroupNameView: View {
                 TUKButton(
                     backgroundColor: buttonColor,
                     cornerRadius: 15,
-                    action: {}
+                    action: {
+                        router.push(.meetingFrequencyInput(mode: .create))
+                    }
                 ) {
                     Text("다음")
                         .font(.pretendard(.bold, size: 16))

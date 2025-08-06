@@ -10,7 +10,7 @@ import SwiftUI
 struct LastMeetingInputView: View {
     var body: some View {
         VStack(spacing: 0) {
-            TUKNavigationCancelBar()
+            TUKNavigationCancelBar(cancelActionType: .pop)
             
             TUKTitleSectionView(title: "우리들의\n마지막 만남은?", subtitle: "시간은 생각보다 빨리 지나가버리죠")
                 .padding(.top, 10)
@@ -56,9 +56,6 @@ struct LastMeetingInputView: View {
                 }
             }
             .padding(.bottom, 16)
-            
-            SkipButton()
-                .padding(.bottom, 16)
         }
         .padding(.horizontal, 20)
     }

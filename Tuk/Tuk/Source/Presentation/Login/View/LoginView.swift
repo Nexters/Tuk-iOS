@@ -23,7 +23,7 @@ struct LoginView: View {
                 .padding(.top, 30)
 
             VStack(spacing: 0) {
-                TUKNavigationCancelBar()
+                TUKNavigationCancelBar(cancelActionType: .pop)
                     .padding(.horizontal, 20)
                 
                 Image("tuk_title")

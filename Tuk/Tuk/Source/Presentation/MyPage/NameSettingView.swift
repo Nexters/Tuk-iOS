@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct NameSettingView: View {
+    @EnvironmentObject var router: NavigationRouter
     @State private var inputText: String = ""
     @State private var isNextActive: Bool = false
     
@@ -40,7 +41,7 @@ struct NameSettingView: View {
                     backgroundColor: buttonColor,
                     cornerRadius: 15,
                     action: {
-                        isNextActive = true
+                        router.pop()
                     }
                 ) {
                     Text("저장하기")

@@ -8,11 +8,12 @@
 import SwiftUI
 
 struct InvitationGroupInputView: View {
+    @EnvironmentObject private var router: NavigationRouter
     @State var selectedIndex: Int? = nil
 
     var body: some View {
         VStack() {
-            TUKNavigationCancelBar()
+            TUKNavigationCancelBar(cancelActionType: .pop)
             
             TUKTitleSectionView(title: "어떤 모임에게\n넌지시 제안할까요?", subtitle: "가장 오랫동안 만나지 못한\n모임을 선택해보세요.")
                 .padding(.top, 10)
@@ -24,18 +25,12 @@ struct InvitationGroupInputView: View {
             Spacer()
             
             HStack(spacing: 5) {
-                TUKButton(strokeColor: Color(.systemGray3), cornerRadius: 15, action: {}) {
-                    Text("이전")
-                        .foregroundColor(.black)
-                        .font(.pretendard(.medium, size: 16))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical,16)
-                }
-                
                 let isNotClicked = selectedIndex == nil
                 let buttonColor = isNotClicked ? Color(.systemGray4) : Color("PrimaryColor")
 
-                TUKButton(backgroundColor: buttonColor, cornerRadius: 15, action: {}) {
+                TUKButton(backgroundColor: buttonColor, cornerRadius: 15, action: {
+                    router.pop()
+                }) {
                     Text("다음")
                         .foregroundColor(.white)
                         .font(.pretendard(.bold, size: 16))
@@ -46,9 +41,6 @@ struct InvitationGroupInputView: View {
                 .disabled(isNotClicked)
             }
             .padding(.bottom, 16)
-            
-            SkipButton()
-                .padding(.bottom, 16)
         }
         .padding(.horizontal, 20)
     }

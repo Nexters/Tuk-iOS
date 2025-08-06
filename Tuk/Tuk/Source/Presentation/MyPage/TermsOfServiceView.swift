@@ -10,7 +10,7 @@ import SwiftUI
 struct TermsOfServiceView: View {
     var body: some View {
         VStack() {
-            TUKNavigationCancelBar(title: "서비스 이용약관")
+            TUKNavigationCancelBar(title: "서비스 이용약관", cancelActionType: .pop)
             Spacer()
         }
     }

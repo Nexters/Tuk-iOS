@@ -28,7 +28,6 @@ struct HomeView: View {
                             .padding(.vertical, 16)
 
                         HomeTitleSection(isLoggedIn: $viewModel.isLoggedIn)
-                            .padding(.top, 20)
                             .padding(.leading, 20)
 
                         VStack {
@@ -79,10 +78,15 @@ struct HomeView: View {
 }
 
 private struct TopBar: View {
+    @EnvironmentObject var router: NavigationRouter
+
     var body: some View {
         HStack {
             Spacer()
             Button(action: {
+                router.push(.myPage)
+// TODO: [토큰 기능 처리 후]
+//                router.push(.login)
             }) {
                 Image("ic_person")
                     .resizable()
@@ -93,19 +97,38 @@ private struct TopBar: View {
 }
 
 private struct HomeTitleSection: View {
+    @EnvironmentObject var router: NavigationRouter
     @Binding var isLoggedIn: Bool
 
     var body: some View {
-        HStack(alignment: .top) {
-            Text(isLoggedIn ? "요즘 나의 친구들은\n어떻게 지내고 있을까요" : "누군가 나의 연락을\n기다리고 있을지도")
-                .font(.notoSerifKR(.medium, size: 26))
-                .multilineTextAlignment(.leading)
-            Spacer()
+        VStack(alignment: .leading, spacing: 24) {
+            HStack(alignment: .top) {
+                Text(isLoggedIn ? "요즘 나의 친구들은\n어떻게 지내고 있을까요" : "누군가 나의 연락을\n기다리고 있을지도")
+                    .font(.notoSerifKR(.medium, size: 26))
+                    .multilineTextAlignment(.leading)
+                Spacer()
+            }
+            
+            if (isLoggedIn) {
+                Button(action: {
+                    router.push(.receivedInvitaionView)
+                }) {
+                    HStack(spacing: 2) {
+                        Text("받은 초대장")
+                            .foregroundColor(.gray)
+                            .font(.pretendard(.regular, size: 14))
+                        Image("ic_arrow_right_gray")
+                            .frame(width: 18, height: 18)
+                    }
+                }
+            }
         }
     }
 }
 
 private struct CreateGroupSection: View {
+    @EnvironmentObject var router: NavigationRouter
+
     var body: some View {
         VStack(spacing: 20) {
             Text("모임을 생성하고\n넌지시 만남을 제안해보세요.")
@@ -113,7 +136,7 @@ private struct CreateGroupSection: View {
                 .multilineTextAlignment(.center)
                 .foregroundColor(.gray)
             
-            NavigationLink(destination: LoginView()) {
+            Button(action: {router.push(.createGroupName)}) {
                 HStack(spacing: 4) {
                     Text("모임 생성하기")
                         .font(.pretendard(.medium, size: 13))
@@ -147,22 +170,33 @@ struct HomeBackground: View {
 }
 
 struct JoinGroupSection: View {
+    @EnvironmentObject private var router: NavigationRouter
+
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             VStack(spacing: 24) {
-                HStack(spacing: 4) {
-                    Image(systemName: "plus")
-                    Text("모임 생성")
-                        .font(.pretendard(.regular, size: 14))
+                Button(action: {
+                    router.push(.createGroupName)
+                }) {
+                    HStack(spacing: 4) {
+                        Image(systemName: "plus")
+                        Text("모임 생성")
+                            .font(.pretendard(.regular, size: 14))
+                    }
+                    .foregroundColor(.black)
                 }
+
                 Rectangle()
                     .frame(height: 1)
                     .foregroundColor(.white)
                 
-                TUKArrowCell(action: {}, iconSize: 24) {
+                TUKArrowCell(action: {
+                    router.push(.groupDetail)
+                }, iconSize: 24) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("다음 만남은 계획대로 되지 않아")
                             .font(.pretendard(.medium, size: 14))
+                            .foregroundColor(.black)
                         Text("마지막 연락 3달 전")
                             .font(.pretendard(.medium, size: 12))
                             .foregroundColor(.gray)
