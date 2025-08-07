@@ -13,10 +13,18 @@ enum FormMode {
 }
 
 struct MeetingFrequencyInputView: View {
-    let mode: FormMode
+    public let mode: FormMode
+    private let frequencyValues = [30, 60, 90, 180]
 
     @EnvironmentObject private var router: NavigationRouter
     @State var selectedIndex: Int? = nil
+    @ObservedObject var viewModel: GroupKeywordInputViewModel
+
+    init(mode: FormMode) {
+        self.mode = mode
+        let container = AppDIContainer.shared
+        self._viewModel = ObservedObject(wrappedValue: container.resolve())
+    }
     
     var body: some View {
         VStack() {
@@ -28,7 +36,12 @@ struct MeetingFrequencyInputView: View {
             Spacer().frame(height: 48)
             
             FrequencyListView(selectedIndex: $selectedIndex)
-            
+            .onChange(of: selectedIndex) { newIndex in
+                if let idx = newIndex {
+                    viewModel.gathering.gatheringIntervalDays = frequencyValues[idx]
+                }
+            }
+
             Spacer()
             
             HStack(spacing: 5) {
@@ -78,6 +91,10 @@ struct MeetingFrequencyInputView: View {
             .padding(.bottom, 16)
         }
         .padding(.horizontal, 20)
+        .onDisappear(perform: {
+            viewModel.gathering.gatheringIntervalDays = 0
+            print("주기 뷰 사라짐")
+        })
     }
 }
 
