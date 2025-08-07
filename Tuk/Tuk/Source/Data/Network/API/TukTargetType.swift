@@ -8,15 +8,25 @@
 import Foundation
 import Moya
 
-public protocol TukTargetType: TargetType { }
+public protocol TukTargetType: TargetType {
+    var needsAuth: Bool { get }
+}
 
 public extension TukTargetType {
     var baseURL: URL {
         TukURLProvider().provide()
     }
     
+    var needsAuth: Bool { true }
+
     var headers: [String: String]? {
         var headers = ["Content-Type": "application/json"]
+
+        if needsAuth {
+            let token = UserDefaultsHandler().accessToken
+            headers["Authorization"] = "Bearer \(token)"
+        }
+
         return headers
     }
 }

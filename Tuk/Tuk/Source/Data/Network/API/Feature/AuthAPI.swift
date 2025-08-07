@@ -5,7 +5,6 @@
 //  Created by 김수민 on 7/28/25.
 //
 
-import Foundation
 import Moya
 
 enum AuthAPI {
@@ -14,6 +13,8 @@ enum AuthAPI {
 }
 
 extension AuthAPI: TukTargetType {
+    var needsAuth: Bool { false }
+
     var path: String {
         switch self {
         case .appleLogin:
