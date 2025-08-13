@@ -13,41 +13,71 @@ enum CancelActionType {
 }
 
 struct TUKNavigationCancelBar: View {
-    @EnvironmentObject var router: NavigationRouter
-    let title: String
-    let actionType: CancelActionType
+    @EnvironmentObject private var router: NavigationRouter
 
-    init(title: String = "", cancelActionType: CancelActionType) {
+    private let title: String
+    private let actionType: CancelActionType
+    private let onPop: (() -> Void)?
+    private let onPopToRoot: (() -> Void)?
+
+    init(
+        title: String = "",
+        cancelActionType: CancelActionType,
+        onPop: (() -> Void)? = nil,
+        onPopToRoot: (() -> Void)? = nil
+    ) {
         self.title = title
         self.actionType = cancelActionType
+        self.onPop = onPop
+        self.onPopToRoot = onPopToRoot
     }
 
     var body: some View {
-        ZStack(alignment: .trailing) {
-            HStack (spacing: 5) {
+        ZStack {
+            HStack {
                 Spacer()
                 Text(title)
                     .font(.pretendard(.regular, size: 14))
                 Spacer()
             }
 
-            Button(action: {
-                if (actionType == .pop) {
-                    router.pop()
-                } else {
-                    router.popToRoot()
+            HStack {
+                Spacer()
+                Button(action: handleCancel) {
+                    Image("ic_cancel")
+                        .resizable()
+                        .frame(width: 32, height: 32)
                 }
-            }) {
-                Image("ic_cancel")
-                    .resizable()
-                    .frame(width: 32, height: 32)
             }
-            .padding(.vertical, 16)
-            .padding(.trailing, 20)
+        }
+        .frame(height: 56)
+        .padding(.vertical, 6)
+    }
+
+    private func handleCancel() {
+        switch actionType {
+        case .pop:
+            onPop?()
+            router.pop()
+        case .popToRoot:
+            onPopToRoot?()
+            router.popToRoot()
         }
     }
 }
 
 #Preview {
-    TUKNavigationCancelBar(title: "서비스 이용약관", cancelActionType: .pop)
+    VStack(spacing: 0) {
+        TUKNavigationCancelBar(
+            title: "서비스 이용약관",
+            cancelActionType: .pop
+        )
+        Divider()
+        TUKNavigationCancelBar(
+            title: "프로필 설정",
+            cancelActionType: .popToRoot,
+            onPopToRoot: { print("저장/정리 등 선처리") }
+        )
+    }
+    .environmentObject(NavigationRouter())
 }
