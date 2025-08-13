@@ -9,7 +9,8 @@ import SwiftUI
 import AuthenticationServices
 
 struct LoginView: View {
-    @Environment(\.diContainer) private var container
+    @EnvironmentObject var router: NavigationRouter
+    @EnvironmentObject var session: SessionManager
     @StateObject private var viewModel: LoginViewModel
     
     init() {
@@ -47,6 +48,12 @@ struct LoginView: View {
                 AppleLoginButton(action: {
                     Task {
                         await viewModel.tapAppleLoginButton()
+                        if (UserDefaultsHandler().isFirstLogin) {
+                            router.push(.nameSetting(mode: .onBoarding))
+                        } else {
+                            session.startSession()
+                            router.push(.home)
+                        }
                     }
                 })
                 .padding(.horizontal, 40)

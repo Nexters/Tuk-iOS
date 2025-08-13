@@ -10,6 +10,7 @@ import SwiftUI
 @main
 struct TukApp: App {
     @StateObject var router = NavigationRouter()
+    @StateObject var session = SessionManager()
 
     var body: some Scene {
         WindowGroup {
@@ -18,6 +19,7 @@ struct TukApp: App {
                     .navigationDestination(for: Route.self) { $0.view }
             }
             .environmentObject(router)
+            .environmentObject(session)
         }
     }
 }

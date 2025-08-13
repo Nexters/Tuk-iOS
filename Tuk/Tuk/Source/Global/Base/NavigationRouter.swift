@@ -32,13 +32,13 @@ enum Route: Hashable {
 
     // 마이페이지
     case myPage
-    case nameSetting
+    case nameSetting(mode: NameSettingMode)
     case notificationSetting
     case privacyPolicy
     case termsOfService
 
     // 모임 생성, 초대 관련
-    case groupDetail
+    case groupDetail(gatheringId: Int)
     case invitationCreator
     case invitationCreatorWithGroup
     case invitationLink
@@ -61,7 +61,7 @@ extension Route {
                 .toolbar(.hidden, for: .navigationBar)
         case .myPage: MyPageView()
                 .toolbar(.hidden, for: .navigationBar)
-        case .nameSetting: NameSettingView()
+        case .nameSetting(let mode): NameSettingView(mode: mode)
                 .toolbar(.hidden, for: .navigationBar)
         case .notificationSetting: NotificationSettingView()
                 .toolbar(.hidden, for: .navigationBar)
@@ -69,7 +69,7 @@ extension Route {
                 .toolbar(.hidden, for: .navigationBar)
         case .termsOfService: TermsOfServiceView()
                 .toolbar(.hidden, for: .navigationBar)
-        case .groupDetail: GroupDetailView()
+        case .groupDetail(let gatheringId): GroupDetailView(gatheringId: gatheringId)
                 .toolbar(.hidden, for: .navigationBar)
         case .invitationCreator: InvitationCreatorView()
                 .toolbar(.hidden, for: .navigationBar)

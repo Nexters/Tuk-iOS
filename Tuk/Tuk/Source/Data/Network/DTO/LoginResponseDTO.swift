@@ -11,4 +11,5 @@ struct LoginResponseDTO: Decodable {
     let memberId: Int
     let accessToken: String
     let refreshToken: String
+    let isFirstLogin: Bool
 }
