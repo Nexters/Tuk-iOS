@@ -42,6 +42,6 @@ final class GatheringRepository: GatheringRepositoryInterface {
     }
 
     func updateGathering(id: Int, request: GatheringUpdateRequestDTO) async throws {
-        _ = try await provider.asyncRequest(.updateGathering(id: id, request: request), type: EmptyResponseDTO.self)
+        _ = try await provider.asyncRequest(.updateGathering(id: id, request: request), type: UpdateGatheringReponseDTO.self)
     }
 }
