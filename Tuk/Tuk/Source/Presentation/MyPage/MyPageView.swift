@@ -8,8 +8,14 @@
 import SwiftUI
 
 struct MyPageView: View {
-    @State private var isShowingAlert = false
-    @State private var showWithdrawAlert = false
+    @ObservedObject var viewModel: MyPageViewModel
+    @EnvironmentObject var session: SessionManager
+    @EnvironmentObject var router: NavigationRouter
+
+    init() {
+        let container = AppDIContainer.shared
+        self._viewModel = ObservedObject(wrappedValue: container.resolve())
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -19,32 +25,24 @@ struct MyPageView: View {
                     .background(.white)
                 AppInfoSection()
                     .background(.white)
-                LogoutSection(isLogout: $isShowingAlert, isWithdraw: $showWithdrawAlert)
+                LogoutSection(isLogout: $viewModel.isShowingAlert, isWithdraw: $viewModel.showWithdrawAlert)
                     .background(.white)
             }
             .background(Color(.systemGray6))
         }
-        .alert("정말 로그아웃하시겠습니까?", isPresented: $isShowingAlert) {
+        .alert("정말 로그아웃하시겠습니까?", isPresented: $viewModel.isShowingAlert) {
             Button("취소", role: .cancel) { }
             Button("로그아웃", role: .destructive) {
-                performLogout()
+                session.endSession()
+                router.popToRoot()
             }
         }
-        .alert("정말 탈퇴하시겠습니까?\n이 작업은 되돌릴 수 없습니다.", isPresented: $showWithdrawAlert) {
+        .alert("정말 탈퇴하시겠습니까?\n이 작업은 되돌릴 수 없습니다.", isPresented: $viewModel.showWithdrawAlert) {
             Button("취소", role: .cancel) { }
             Button("탈퇴하기", role: .destructive) {
-                performWithdrawal()
+                viewModel.withdraw()
             }
         }
-    }
-
-    private func performLogout() {
-        // TODO: 로그아웃 처리 로직
-        print("로그아웃 되었습니다.")
-    }
-    private func performWithdrawal() {
-        // TODO: 탈퇴 로직 처리
-        // 서버 API 탈퇴 호출, 인증 삭제, 라우팅 초기화 등
     }
 }
 
@@ -57,7 +55,7 @@ private struct MyInfoSection: View {
                 .font(.pretendard(.regular, size: 14))
                 .foregroundColor(.gray)
 
-            TUKArrowCell(action: {router.push(.nameSetting)}, iconSize: 20) {
+            TUKArrowCell(action: {router.push(.nameSetting(mode: .edit))}, iconSize: 20) {
                 HStack() {
                     Text("이름 설정")
                         .font(.pretendard(.regular, size: 16))
