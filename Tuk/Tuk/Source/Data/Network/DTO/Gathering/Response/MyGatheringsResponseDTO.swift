@@ -15,13 +15,13 @@ struct MyGatheringsResponseDTO: Decodable {
 struct GatheringDTO: Decodable {
     let gatheringId: Int
     let gatheringName: String
-    let lastNotificationRelativeTime: String
+    let lastPushRelativeTime: String
     
     func toDomain() -> Gathering {
         return Gathering(
             id: gatheringId,
             name: gatheringName,
-            lastNotificationTime: lastNotificationRelativeTime
+            lastNotificationTime: lastPushRelativeTime
         )
     }
 }

@@ -10,7 +10,7 @@ import Foundation
 struct GatheringDetailResponseDTO: Decodable {
     let gatheringId: Int
     let gatheringName: String
-    let lastNotificationRelativeTime: String
+    let lastPushRelativeTime: String
     let sentProposalCount: Int
     let receivedProposalCount: Int
     let members: [MemberDTO]
@@ -19,7 +19,7 @@ struct GatheringDetailResponseDTO: Decodable {
         GatheringDetail(
             id: gatheringId,
             name: gatheringName,
-            lastNotificationTime: lastNotificationRelativeTime,
+            lastNotificationTime: lastPushRelativeTime,
             sentProposalCount: sentProposalCount,
             receivedProposalCount: receivedProposalCount,
             members: members.map { $0.toDomain() }
