@@ -9,6 +9,15 @@ import SwiftUI
 
 struct GroupDetailView: View {
     @EnvironmentObject private var router: NavigationRouter
+    @ObservedObject var viewModel: GroupDetailViewModel
+
+    public let gatheringId: Int
+
+    init(gatheringId: Int) {
+        let container = AppDIContainer.shared
+        self._viewModel = ObservedObject(wrappedValue: container.resolve())
+        self.gatheringId = gatheringId
+    }
 
     var body: some View {
         NavigationView {
@@ -16,46 +25,64 @@ struct GroupDetailView: View {
                 TUKNavigationBackBar(title: "모임 상세")
                 
                 VStack(spacing: 0) {
-                    TitleSection(action: {
-                        router.push(.meetingFrequencyInput(mode: .edit))
-                    })
+                    TitleSection(
+                        title: viewModel.detail?.name ?? "",
+                        action: {
+                            router.push(.meetingFrequencyInput(mode: .edit))
+                        }
+                    )
                     
-                    LastNotificationSection(action: {
-                        router.push(.invitationCreatorWithGroup)
-                    })
-                        .padding(.top, 86)
+                    LastNotificationSection(
+                        timeText: viewModel.detail?.lastNotificationTime ?? "",
+                        action: {
+                            router.push(.invitationCreatorWithGroup)
+                        }
+                    )
+                    .padding(.top, 86)
                     
                     Divider()
                         .padding(.vertical, 13)
                     
-                    InvitationSection(sendAction: {
-                        router.push(.invitationManager(selectedIndex: 0))
-                    }, receiveAction: {
-                        router.push(.invitationManager(selectedIndex: 1))
-                    })
+                    InvitationSection(
+                        sentCount: viewModel.detail?.sentProposalCount ?? 0,
+                        receivedCount: viewModel.detail?.receivedProposalCount ?? 0,
+                        sendAction: {
+                            router.push(.invitationManager(selectedIndex: 0))
+                        },
+                        receiveAction: {
+                            router.push(.invitationManager(selectedIndex: 1))
+                        }
+                    )
                     
-                    InviteMemberSection(action: {
-                        router.push(.invitationLink)
-                    })
+                    InviteMemberSection(
+                        members: viewModel.detail?.members ?? [],
+                        action: {
+                            router.push(.invitationLink)
+                        }
+                    )
                     .padding(.top, 30)
                     
                     Spacer()
                 }
                 .padding(.horizontal, 20)
             }
+            .onAppear {
+                viewModel.fetchDetail(id: gatheringId)
+            }
         }
     }
 }
 
 private struct TitleSection: View {
+    let title: String
     let action: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
-            Text("다음만남은\n계획대로 되지 않아")
+            Text(title)
                 .font(.notoSerifKR(.medium, size: 22))
                 .multilineTextAlignment(.leading)
-                .frame(maxWidth: .infinity,  alignment: .leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
 
             Button(action: action) {
                 HStack(spacing: 2) {
@@ -72,6 +99,7 @@ private struct TitleSection: View {
 }
 
 private struct LastNotificationSection: View {
+    let timeText: String
     let action: () -> Void
 
     var body: some View {
@@ -80,7 +108,7 @@ private struct LastNotificationSection: View {
                 Text("마지막 알림")
                     .font(.notoSerifKR(.regular, size: 14))
                     .foregroundColor(.gray)
-                Text("3달 전")
+                Text(timeText)
                     .font(.notoSerifKR(.medium, size: 22))
             }
 
@@ -92,26 +120,28 @@ private struct LastNotificationSection: View {
 }
 
 private struct InvitationSection: View {
+    let sentCount: Int
+    let receivedCount: Int
     let sendAction: () -> Void
     let receiveAction: () -> Void
 
     var body: some View {
         VStack(spacing: 13) {
-            TUKArrowCell(action: {sendAction()}, iconSize: 20) {
+            TUKArrowCell(action: { sendAction() }, iconSize: 20) {
                 HStack() {
                     Text("보낸 초대장")
                     Spacer()
-                    Text("99")
+                    Text("\(sentCount)")
                 }
                 .font(.pretendard(.medium, size: 14))
                 .foregroundColor(.black)
             }
             
-            TUKArrowCell(action: {receiveAction()}, iconSize: 20) {
+            TUKArrowCell(action: { receiveAction() }, iconSize: 20) {
                 HStack() {
                     Text("받은 초대장")
                     Spacer()
-                    Text("99")
+                    Text("\(receivedCount)")
                 }
                 .font(.pretendard(.medium, size: 14))
                 .foregroundColor(.black)
@@ -121,6 +151,7 @@ private struct InvitationSection: View {
 }
 
 private struct InviteMemberSection: View {
+    let members: [Member]
     let action: () -> Void
 
     var body: some View {
@@ -138,7 +169,7 @@ private struct InviteMemberSection: View {
             
             Divider()
             
-            MemberList()
+            MemberList(members: members)
         }
         .padding([.horizontal, .vertical], 20)
         .background(Color(.systemGray6))
@@ -147,17 +178,17 @@ private struct InviteMemberSection: View {
 }
 
 private struct MemberList: View {
-    private let memberList: [String] = ["정석준", "이준우", "김준식"]
+    let members: [Member]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("멤버 3")
+            Text("멤버 \(members.count)")
                 .font(.notoSerifKR(.regular, size: 14))
                 .foregroundColor(.gray)
 
-            ForEach(Array(memberList.enumerated()), id: \.element) { index, member in
+            ForEach(Array(members.enumerated()), id: \.element.id) { index, member in
                 HStack() {
-                    Text(member)
+                    Text(member.name)
                         .font(.pretendard(.regular, size: 16))
                     if (index == 0) {
                         Text("나")
@@ -175,5 +206,5 @@ private struct MemberList: View {
 }
 
 #Preview {
-    GroupDetailView()
+    GroupDetailView(gatheringId: 0)
 }
