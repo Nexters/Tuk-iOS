@@ -39,11 +39,6 @@ struct KeywordListView: View {
                             .font(.pretendard(.regular, size: 14))
                             .frame(maxWidth: 120)
                             .foregroundColor(selectedTagIds.contains(tag.id) ? .white : .black)
-                        if selectedTagIds.contains(tag.id) {
-                            Image(systemName: "xmark.circle.fill")
-                                .frame(width: 16, height: 16)
-                                .foregroundColor(.white)
-                        }
                     }
                     .padding(.horizontal, 20)
                     .padding(.vertical, 8)
