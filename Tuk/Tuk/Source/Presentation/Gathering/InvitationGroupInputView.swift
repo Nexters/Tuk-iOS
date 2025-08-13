@@ -9,26 +9,40 @@ import SwiftUI
 
 struct InvitationGroupInputView: View {
     @EnvironmentObject private var router: NavigationRouter
-    @State var selectedIndex: Int? = nil
+    @ObservedObject var invitationViewModel: InvitationViewModel
+
+    init() {
+        let container = AppDIContainer.shared
+        self._invitationViewModel = ObservedObject(wrappedValue: container.resolve())
+    }
 
     var body: some View {
         VStack() {
-            TUKNavigationCancelBar(cancelActionType: .pop)
+            TUKNavigationCancelBar(
+                cancelActionType: .pop,
+                onPopToRoot: {
+                    invitationViewModel.selectedGatheringIndex = nil
+                }
+            )
             
             TUKTitleSectionView(title: "어떤 모임에게\n넌지시 제안할까요?", subtitle: "가장 오랫동안 만나지 못한\n모임을 선택해보세요.")
                 .padding(.top, 10)
             
             Spacer().frame(height: 48)
             
-            FrequencyListView(selectedIndex: $selectedIndex)
+            FrequencyListView(
+                gatherings: invitationViewModel.gatherings,
+                selectedIndex: $invitationViewModel.selectedGatheringIndex
+            )
             
             Spacer()
             
             HStack(spacing: 5) {
-                let isNotClicked = selectedIndex == nil
+                let isNotClicked = invitationViewModel.selectedGatheringIndex == nil
                 let buttonColor = isNotClicked ? Color(.systemGray4) : Color("PrimaryColor")
 
                 TUKButton(backgroundColor: buttonColor, cornerRadius: 15, action: {
+                    invitationViewModel.hasGroup = true
                     router.pop()
                 }) {
                     Text("다음")
@@ -46,30 +60,23 @@ struct InvitationGroupInputView: View {
     }
 }
 
-private struct Option {
-    let title: String
-    let subtitle: String
-}
-
 private struct FrequencyListView: View {
-    let options: [Option] = [
-        Option(title: "가족같은 모임", subtitle: "마지막 알림 3달전"),
-        Option(title: "다음 만남은 계획대로 되지 않아", subtitle: "마지막 알림 한달 전"),
-        Option(title: "{모임명 최대 1줄 노출 초과 시 말줄임 표시 필요", subtitle: "마지막 알림 일주일 전")
-    ]
+    let gatherings: [Gathering]
 
     @Binding var selectedIndex: Int?
 
     var body: some View {
         VStack(spacing: 15) {
-            ForEach(options.indices, id: \.self) { index in
+            ForEach(gatherings.indices, id: \.self) { index in
                 Button {
                     selectedIndex = index
-                    print("선택된 인덱스: \(index)")
                 } label: {
-                    FrequencyListCell(option: options[index], isSelected: selectedIndex == index)
+                    FrequencyListCell(
+                        gathering: gatherings[index],
+                        isSelected: selectedIndex == index
+                    )
                 }
-                if index != options.indices.last {
+                if index != gatherings.indices.last {
                     Divider()
                 }
             }
@@ -78,17 +85,17 @@ private struct FrequencyListView: View {
 }
 
 private struct FrequencyListCell: View {
-    let option: Option
+    let gathering: Gathering
     let isSelected: Bool
 
     var body: some View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
-                Text(option.title)
+                Text(gathering.name)
                     .font(.pretendard(.medium, size: 14))
                     .foregroundColor(.black)
                 
-                Text(option.subtitle)
+                Text(gathering.lastNotificationTime)
                     .font(.pretendard(.regular, size: 14))
                     .foregroundColor(.gray)
             }
