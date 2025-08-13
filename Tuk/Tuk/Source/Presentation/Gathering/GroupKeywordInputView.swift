@@ -18,8 +18,8 @@ struct GroupKeywordInputView: View {
     }
 
     var body: some View {
-        VStack() {
-            TUKNavigationCancelBar(cancelActionType: .popToRoot)
+        VStack(spacing: 0) {
+            TUKNavigationCancelBar2(action: {viewModel.gathering = GatheringCreateRequestDTO(gatheringName: "", gatheringIntervalDays: 0, tagIds: [])}, cancelActionType: .popToRoot)
             
             TUKTitleSectionView(title: "마지막으로\n모임에 대해 알려주세요",
                                     subtitle: "만남을 가지면 주로 무엇을 하나요?")
@@ -31,7 +31,7 @@ struct GroupKeywordInputView: View {
                     options: category.tags,
                     selectedTagIds: binding(for: category.categoryName)
                 )
-                .padding(.top, idx == 0 ? 30 : 0)
+                .padding(.top, 30)
             }
             
             Spacer()
@@ -53,8 +53,7 @@ struct GroupKeywordInputView: View {
                                     .values
                                     .flatMap { $0 }    
                         viewModel.gathering.tagIds = allSelectedTagIds
-                        let request = viewModel.gathering
-                        await viewModel.createGathering(request: request)
+                        await viewModel.createGathering()
                         router.popToRoot()
                     }
                 }) {
