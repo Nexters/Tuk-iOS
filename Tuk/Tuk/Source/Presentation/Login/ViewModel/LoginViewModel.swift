@@ -12,9 +12,9 @@ class LoginViewModel: NSObject, ObservableObject {
     @Published var didTapLoginButton: Bool = false
     @Published var isLoginSuccess: Bool = false
 
-    private let loginUseCase: LoginUseCase
+    private let loginUseCase: LoginUsecaseInterface
 
-    init(loginUseCase: LoginUseCase) {
+    init(loginUseCase: LoginUsecaseInterface) {
         self.loginUseCase = loginUseCase
     }
 
