@@ -32,19 +32,15 @@ class AppDIContainer: AppDIContainerInterface, ObservableObject {
     
     func resolve<T>() -> T {
         let key = String(describing: T.self)
-        
         if let service = services[key] as? T {
             return service
         }
-        
         guard let factory = factories[key] else {
             fatalError("Service of type \(T.self) not registered")
         }
-        
         guard let service = factory() as? T else {
             fatalError("Service of type \(T.self) could not be created")
         }
-        
         services[key] = service
         return service
     }
@@ -55,15 +51,15 @@ class AppDIContainer: AppDIContainerInterface, ObservableObject {
             DefaultAPIClient()
         }
         
-        register(TokenManager.self) {
+        register(TokenManagerInterface.self) {
             TokenManager()
         }
         
-        register(LoginRepository.self) {
+        register(LoginRepositoryInterface.self) {
             LoginRepository(apiClient: self.resolve())
         }
         
-        register(LoginUseCase.self) {
+        register(LoginUsecaseInterface.self) {
             LoginUseCase(repository: self.resolve(), tokenManager: self.resolve())
         }
         
@@ -71,9 +67,35 @@ class AppDIContainer: AppDIContainerInterface, ObservableObject {
             LoginViewModel(loginUseCase: self.resolve())
         }
         
-        register(HomeViewModel.self) {
-            HomeViewModel()
+        register(GatheringRepositoryInterface.self) {
+            GatheringRepository(apiClient: self.resolve())
         }
+        
+        register(FetchUserGatheringsUseCaseInterface.self) {
+            FetchUserGatheringsUseCase(repository: self.resolve())
+        }
+        
+        register(HomeViewModel.self) {
+            HomeViewModel(fetchUserGatheringsUseCase: self.resolve())
+        }
+        
+        register(TagRepositoryInterface.self) {
+            TagRepository(apiClient: self.resolve())
+        }
+
+        register(CreateGatheringUseCaseInterface.self) {
+            CreateGatheringUseCase(repository: self.resolve())
+        }
+        
+        register(FetchCategoryTagUseCaseInterface.self) {
+            FetchCategoryTagUseCase(repository: self.resolve())
+        }
+
+        let groupKeywordInputVM = GroupKeywordInputViewModel(
+             fetchCategoryTagUseCase: self.resolve(),
+             createGatheringUseCase: self.resolve()
+         )
+         services[String(describing: GroupKeywordInputViewModel.self)] = groupKeywordInputVM
     }
 }
 

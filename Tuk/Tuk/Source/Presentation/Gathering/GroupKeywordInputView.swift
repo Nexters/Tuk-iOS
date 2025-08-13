@@ -9,19 +9,39 @@ import SwiftUI
 
 struct GroupKeywordInputView: View {
     @EnvironmentObject private var router: NavigationRouter
+    @ObservedObject var viewModel: GroupKeywordInputViewModel
+    @State private var lastPathCount: Int = 0
+
+    init() {
+        let container = AppDIContainer.shared
+        self._viewModel = ObservedObject(wrappedValue: container.resolve())
+    }
 
     var body: some View {
-        VStack() {
-            TUKNavigationCancelBar(cancelActionType: .popToRoot)
+        VStack(spacing: 0) {
+            TUKNavigationCancelBar(
+                cancelActionType: .popToRoot,
+                onPopToRoot: {
+                    viewModel.gathering = GatheringCreateRequestDTO(
+                        gatheringName: "",
+                        gatheringIntervalDays: 0,
+                        tagIds: []
+                    )
+                }
+            )
             
             TUKTitleSectionView(title: "마지막으로\n모임에 대해 알려주세요",
                                     subtitle: "만남을 가지면 주로 무엇을 하나요?")
             .padding(.top, 10)
             
-            KeywordListView(title: "액티비티")
+            ForEach(Array(viewModel.categoryTags.enumerated()), id: \.1.categoryName) { idx, category in
+                KeywordListView(
+                    title: category.categoryName,
+                    options: category.tags,
+                    selectedTagIds: binding(for: category.categoryName)
+                )
                 .padding(.top, 30)
-            KeywordListView(title: "집에서")
-            KeywordListView(title: "여행/ 나들이")
+            }
             
             Spacer()
             
@@ -37,7 +57,14 @@ struct GroupKeywordInputView: View {
                 }
                 
                 TUKButton(backgroundColor: Color("PrimaryColor"), cornerRadius: 15, action: {
-                    router.popToRoot()
+                    Task {
+                        let allSelectedTagIds = viewModel.selectedTagIdsByCategory
+                                    .values
+                                    .flatMap { $0 }    
+                        viewModel.gathering.tagIds = allSelectedTagIds
+                        await viewModel.createGathering()
+                        router.popToRoot()
+                    }
                 }) {
                     Text("생성하기")
                         .foregroundColor(.white)
@@ -49,130 +76,25 @@ struct GroupKeywordInputView: View {
             .padding(.bottom, 16)
         }
         .padding(.horizontal, 20)
+        .onAppear {
+            Task {
+                await viewModel.fetchCategoryTags()
+            }
+            lastPathCount = router.path.count
+        }
+        .onDisappear(perform: {
+            if router.path.count < lastPathCount {
+                viewModel.selectedTagIdsByCategory.removeAll()
+                viewModel.categoryTags.removeAll()
+            }
+        })
     }
-}
-
-private struct KeywordListView: View {
-    private let title: String
-    public var hasAddButton: Bool = false
-
-    let options: [String] = ["밥 먹기", "드라이브", "호캉스", "당일치기 여행", "보드게임", "연애 이야기"]
     
-    @State private var selectedIndex: Int? = nil
-
-    init(title: String) {
-        self.title = title
-    }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 5) {
-            Text(title)
-                .font(.pretendard(.regular, size: 12))
-                .foregroundColor(.gray)
-
-            FlexibleView(data: options.indices, spacing: 7, alignment: .leading) { index in
-                TUKButton(
-                    strokeColor: Color(.systemGray3),
-                    cornerRadius: 100,
-                    action: {
-                        withAnimation(nil) {
-                            if selectedIndex == index {
-                                selectedIndex = nil
-                            } else {
-                                selectedIndex = index
-                            }
-                        }
-                    }
-                ) {
-                    HStack(spacing: 4) {
-                        Text(options[index])
-                            .lineLimit(1)
-                            .font(.pretendard(.regular, size: 14))
-                            .frame(maxWidth: 120)
-                            .foregroundColor(selectedIndex == index ? .white : .black)
-                        
-                        if selectedIndex == index {
-                            Image(systemName: "xmark.circle.fill")
-                                .frame(width: 16, height: 16)
-                                .foregroundColor(.white)
-                        }
-                    }
-                    .padding(.horizontal, 20)
-                    .padding(.vertical, 8)
-                    .background(selectedIndex == index ? Color.black : Color.clear)
-                    .clipShape(RoundedRectangle(cornerRadius: 100))
-                }
-            }
-        }
-    }
-}
-
-private struct FlexibleView<Data: Collection, Content: View>: View where Data.Element: Hashable {
-    let data: Data
-    let spacing: CGFloat
-    let alignment: HorizontalAlignment
-    let content: (Data.Element) -> Content
-
-    @State private var sizes: [AnyHashable: CGSize] = [:]
-
-    var body: some View {
-        GeometryReader { geometry in
-            self.generateContent(in: geometry)
-        }
-    }
-
-    private func generateContent(in geometry: GeometryProxy) -> some View {
-        var rows: [[Data.Element]] = []
-        var currentRow: [Data.Element] = []
-        var currentWidth: CGFloat = 0
-
-        for element in data {
-            let size = sizes[element] ?? CGSize(width: 100, height: 40)
-
-            if currentWidth + size.width + spacing > geometry.size.width {
-                rows.append(currentRow)
-                currentRow = [element]
-                currentWidth = size.width + spacing
-            } else {
-                currentRow.append(element)
-                currentWidth += size.width + spacing
-            }
-        }
-
-        if !currentRow.isEmpty {
-            rows.append(currentRow)
-        }
-
-        return VStack(alignment: alignment, spacing: spacing) {
-            ForEach(rows, id: \.self) { row in
-                HStack(spacing: spacing) {
-                    ForEach(row, id: \.self) { element in
-                        content(element)
-                            .fixedSize()
-                            .background(
-                                GeometryReader { geo in
-                                    Color.clear.preference(
-                                        key: SizePreferenceKey.self,
-                                        value: [AnyHashable(element): geo.size]
-                                    )
-                                }
-                            )
-                    }
-                    Spacer(minLength: 0)
-                }
-            }
-        }
-        .onPreferenceChange(SizePreferenceKey.self) { prefs in
-            sizes.merge(prefs, uniquingKeysWith: { $1 })
-        }
-    }
-}
-
-private struct SizePreferenceKey: PreferenceKey {
-    static var defaultValue: [AnyHashable: CGSize] = [:]
-
-    static func reduce(value: inout [AnyHashable: CGSize], nextValue: () -> [AnyHashable: CGSize]) {
-        value.merge(nextValue(), uniquingKeysWith: { $1 })
+    private func binding(for key: String) -> Binding<Set<Int>> {
+        Binding(
+            get: { viewModel.selectedTagIdsByCategory[key, default: []] },
+            set: { viewModel.selectedTagIdsByCategory[key] = $0 }
+        )
     }
 }
 

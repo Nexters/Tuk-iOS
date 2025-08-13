@@ -13,22 +13,40 @@ enum FormMode {
 }
 
 struct MeetingFrequencyInputView: View {
-    let mode: FormMode
+    public let mode: FormMode
+    private let frequencyValues = [30, 60, 90, 180]
 
     @EnvironmentObject private var router: NavigationRouter
     @State var selectedIndex: Int? = nil
+    @ObservedObject var viewModel: GroupKeywordInputViewModel
+    @ObservedObject var groupDetailviewModel: GroupDetailViewModel
+
+    init(mode: FormMode) {
+        self.mode = mode
+        let container = AppDIContainer.shared
+        self._viewModel = ObservedObject(wrappedValue: container.resolve())
+        self._groupDetailviewModel = ObservedObject(wrappedValue: container.resolve())
+    }
     
     var body: some View {
         VStack() {
-            TUKNavigationCancelBar(cancelActionType: mode == .create ? .popToRoot : .pop)
-            
+            TUKNavigationCancelBar(
+                cancelActionType: mode == .create ? .popToRoot : .pop,
+                onPop: {viewModel.gathering = GatheringCreateRequestDTO(gatheringName: "", gatheringIntervalDays: 0, tagIds: [])}
+            )
+
             TUKTitleSectionView(title: "앞으로 얼마나\n자주 만나면 좋을까요?", subtitle: "부담 없는 주기가 제일 오래가요")
                 .padding(.top, 10)
             
             Spacer().frame(height: 48)
             
             FrequencyListView(selectedIndex: $selectedIndex)
-            
+            .onChange(of: selectedIndex) { newIndex in
+                if let idx = newIndex {
+                    viewModel.gathering.gatheringIntervalDays = frequencyValues[idx]
+                }
+            }
+
             Spacer()
             
             HStack(spacing: 5) {
@@ -64,7 +82,12 @@ struct MeetingFrequencyInputView: View {
                     .disabled(isNotClicked)
                 case .edit:
                     TUKButton(backgroundColor: buttonColor, cornerRadius: 15,
-                              action: {router.pop()}) {
+                              action: {
+                        Task {
+                            await groupDetailviewModel.updateGathering(intervalDays: frequencyValues[selectedIndex ?? 0])
+                            router.pop()
+                        }
+                    }) {
                         Text("저장하기")
                             .foregroundColor(.white)
                             .font(.pretendard(.medium, size: 16))
@@ -78,6 +101,10 @@ struct MeetingFrequencyInputView: View {
             .padding(.bottom, 16)
         }
         .padding(.horizontal, 20)
+        .onDisappear(perform: {
+            viewModel.gathering.gatheringIntervalDays = 0
+            print("주기 뷰 사라짐")
+        })
     }
 }
 

@@ -9,8 +9,13 @@ import SwiftUI
 
 struct InvitationCreatorView: View {
     @EnvironmentObject private var router: NavigationRouter
-    @State var hasGroup: Bool = false
-    
+    @ObservedObject var invitationViewModel: InvitationViewModel
+
+    init() {
+        let container = AppDIContainer.shared
+        self._invitationViewModel = ObservedObject(wrappedValue: container.resolve())
+    }
+
     var body: some View {
         ZStack {
             InvitationCreatorBackground()
@@ -26,16 +31,20 @@ struct InvitationCreatorView: View {
 
                 Spacer()
 
-                CardContent(hasGroup: $hasGroup)
+                CardContent(invitationViewModel: invitationViewModel)
                     .frame(width: 260, height: 370)
 
                 Spacer()
 
-                let isNotClicked = !hasGroup
+                let isNotClicked = !invitationViewModel.hasGroup
                 let buttonColor = isNotClicked ? Color(.systemGray4) : Color("PrimaryColor")
 
                 TUKButton(backgroundColor: buttonColor, cornerRadius: 15, action: {
-                    router.popToRoot()
+                    Task {
+                        await invitationViewModel.createInvitation()
+                        NotificationCenter.default.post(name: .showToast, object: "제안이 성공적으로 생성되었습니다!")
+                        router.popToRoot()
+                    }
                 }) {
                     Text("제안하기")
                         .padding(.vertical, 16)
@@ -48,32 +57,47 @@ struct InvitationCreatorView: View {
                 .padding(.bottom, 32)
             }
         }
+        .onAppear {
+            invitationViewModel.fetchUserGatherings()
+        }
+        .onDisappear() {
+            invitationViewModel.disAppear()
+        }
     }
 }
 
 private struct CardContent: View {
     @EnvironmentObject private var router: NavigationRouter
-    @Binding var hasGroup: Bool
+    @ObservedObject var invitationViewModel: InvitationViewModel
 
     var body: some View {
         VStack(spacing: 0) {
-            if (hasGroup) {
-                HStack(alignment: .top, spacing: 8) {
-                    Text("다음 만남은 계획대로\n되지 않아 친구들에게")
-                    Button(action: {
-                        hasGroup = false
-                    }) {
-                        Image("ic_cancel")
-                            .resizable()
-                            .frame(width: 20, height: 20)
+            if (invitationViewModel.hasGroup) {
+                HStack() {
+                    Spacer()
+                    HStack(alignment: .top, spacing: 8) {
+                        let name = invitationViewModel.gatherings[invitationViewModel.selectedGatheringIndex ?? 0].name
+                        Text("\(name)에게")
+                            .font(.notoSerifKR(.regular, size: 14))
+                            .lineLimit(nil)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .foregroundColor(.gray)
+                        Button(action: {
+                            invitationViewModel.hasGroup = false
+                            invitationViewModel.selectedGatheringIndex = nil
+                        }) {
+                            Image("ic_cancel")
+                                .resizable()
+                                .frame(width: 20, height: 20)
+                        }
                     }
+                    .padding(8)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 10)
+                            .stroke(style: StrokeStyle(lineWidth: 1, dash: [5]))
+                            .foregroundColor(.gray)
+                    )
                 }
-                .padding(8)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 10)
-                        .stroke(style: StrokeStyle(lineWidth: 1, dash: [5]))
-                        .foregroundColor(.gray)
-                )
             } else {
                 Button(action: {
                     router.push(.invitationGroupInput)
@@ -102,9 +126,9 @@ private struct CardContent: View {
                     .frame(width: 18, height: 15)
                     .padding(.top, 57)
                 VStack(alignment: .leading, spacing: 5) {
-                    Text("제주도 여행가서")
-                    Text("새벽 4시까지")
-                    Text("전생 이야기 나누기")
+                    Text(invitationViewModel.suggestion.whereText)
+                    Text(invitationViewModel.suggestion.whenText)
+                    Text(invitationViewModel.suggestion.whatText)
                 }
                 Text("어때")
             }
