@@ -36,9 +36,9 @@ class GroupKeywordInputViewModel: ObservableObject {
         }
     }
 
-    func createGathering(request: GatheringCreateRequestDTO) async {
+    func createGathering() async {
         do {
-            try await createGatheringUseCase.execute(request)
+            try await createGatheringUseCase.execute(gathering)
         } catch {
             //TODO: 에러처리
         }
