@@ -19,6 +19,6 @@ final class OnBoardingRepository: OnBoardingRepositoryInterface {
     }
 
     func updateName(name: String) async throws {
-        _ = try await provider.asyncRequest(.updateName(name: name), type: OnBoardingResponseDTO    .self)
+        _ = try await provider.asyncRequest(.updateName(name: name), type: OnBoardingResponseDTO.self)
     }
 }

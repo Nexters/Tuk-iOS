@@ -9,6 +9,7 @@ import Moya
 
 enum InvitationAPI {
     case sendProposal(gatheringId: Int, request: InvitationProposalRequestDTO)
+    case fetchInvitationPurposes
 }
 
 extension InvitationAPI: TukTargetType {
@@ -16,6 +17,8 @@ extension InvitationAPI: TukTargetType {
         switch self {
         case .sendProposal(let gatheringId, _):
             return "/api/v1/gatherings/\(gatheringId)/proposals"
+        case .fetchInvitationPurposes:
+            return "/api/v1/purposes"
         }
     }
 
@@ -23,6 +26,8 @@ extension InvitationAPI: TukTargetType {
         switch self {
         case .sendProposal:
             return .post
+        case .fetchInvitationPurposes:
+            return .get
         }
     }
 
@@ -30,6 +35,8 @@ extension InvitationAPI: TukTargetType {
         switch self {
         case .sendProposal(_, let request):
             return .requestJSONEncodable(request)
+        case .fetchInvitationPurposes:
+            return .requestPlain
         }
     }
 }

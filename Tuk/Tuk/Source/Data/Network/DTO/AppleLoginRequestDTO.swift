@@ -18,4 +18,5 @@ public struct DeviceInfo: Encodable {
     let deviceType: String
     let appVersion: String
     let osVersion: String
+    let deviceToken: String
 }
