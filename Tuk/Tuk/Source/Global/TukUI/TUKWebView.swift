@@ -8,15 +8,50 @@
 import SwiftUI
 import WebKit
 
+enum TokenInjectionStrategy {
+    case none
+    case sessionStorage
+}
+
 struct TUKWebView: UIViewRepresentable {
     let url: URL
     @Binding var isLoading: Bool
     @Binding var progress: Double
 
+    var onMessage: ((String, Any?) -> Void)? = nil
+
+    var tokenStrategy: TokenInjectionStrategy = .none
+
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
     func makeUIView(context: Context) -> WKWebView {
         let config = WKWebViewConfiguration()
+        let ucc = WKUserContentController()
+
+        if case .sessionStorage = tokenStrategy {
+            let token = TokenManager().loadAccessToken()
+            if token.isEmpty == false {
+                let storageKey = "accessToken"
+                let jsCode = """
+                try { sessionStorage.setItem('\(jsEscape(storageKey))', '\(jsEscape(token))'); } catch(e) {}
+                """
+                let userScript = WKUserScript(
+                    source: jsCode,
+                    injectionTime: .atDocumentStart,
+                    forMainFrameOnly: false
+                )
+                ucc.addUserScript(userScript)
+            }
+        }
+
+        if onMessage != nil {
+            ["navigateGatheringDetail", "navigateHome", "requestTokenRefresh"].forEach {
+                ucc.add(context.coordinator, name: $0)
+            }
+        }
+
+        config.userContentController = ucc
+
         let webView = WKWebView(frame: .zero, configuration: config)
         webView.navigationDelegate = context.coordinator
         webView.allowsBackForwardNavigationGestures = true
@@ -40,9 +75,12 @@ struct TUKWebView: UIViewRepresentable {
 
     static func dismantleUIView(_ uiView: WKWebView, coordinator: Coordinator) {
         uiView.removeObserver(coordinator, forKeyPath: #keyPath(WKWebView.estimatedProgress))
+        ["navigateGatheringDetail", "navigateHome", "requestTokenRefresh"].forEach {
+            uiView.configuration.userContentController.removeScriptMessageHandler(forName: $0)
+        }
     }
 
-    final class Coordinator: NSObject, WKNavigationDelegate {
+    final class Coordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler {
         private let parent: TUKWebView
         init(_ parent: TUKWebView) { self.parent = parent }
 
@@ -66,5 +104,26 @@ struct TUKWebView: UIViewRepresentable {
                 self?.parent.progress = 1.0
             }
         }
+
+        func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+            if message.name == "requestTokenRefresh" {
+                let newToken = TokenManager().loadAccessToken()
+                if newToken.isEmpty == false {
+                    let js = "try { sessionStorage.setItem('accessToken', '\(jsEscape(newToken))'); } catch(e) {}"
+                    (message.webView ?? userContentController.value(forKey: "webView") as? WKWebView)?
+                        .evaluateJavaScript(js, completionHandler: nil)
+                }
+            }
+            parent.onMessage?(message.name, message.body)
+        }
     }
+}
+
+// MARK: - Helpers
+private func jsEscape(_ s: String) -> String {
+    s
+        .replacingOccurrences(of: "\\", with: "\\\\")
+        .replacingOccurrences(of: "'",  with: "\\'")
+        .replacingOccurrences(of: "\n", with: "\\n")
+        .replacingOccurrences(of: "\r", with: "\\r")
 }
