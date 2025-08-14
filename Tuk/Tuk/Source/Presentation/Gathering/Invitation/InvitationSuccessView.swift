@@ -10,7 +10,10 @@ import SwiftUI
 struct InvitationSuccessView: View {
     @State private var showShareSheet = false
     private let invitationId: Int
-
+    private var meetURL: URL {
+        URL(string: "https://www.tuk.kr/invite/meet/\(invitationId)")!
+    }
+    
     init(invitationId: Int) {
         self.invitationId = invitationId
     }
@@ -33,7 +36,7 @@ struct InvitationSuccessView: View {
                 }
                 
                 HStack(spacing: 15) {
-                    Text("https://www.tuk.kr/invite/meet/\(invitationId)")
+                    Text(meetURL.absoluteString)
                         .font(.pretendard(.regular, size: 12))
                     
                     Button(action: {showShareSheet = true}) {
@@ -53,9 +56,7 @@ struct InvitationSuccessView: View {
             }
         }
         .sheet(isPresented: $showShareSheet) {
-            ShareSheet(items: [
-                URL(string: "https://www.tuk.kr/invite/meet/\(invitationId)")!
-            ])
+            ShareSheet(items: [meetURL])
             .presentationDetents([.medium, .large])
             .presentationDragIndicator(.visible)
         }
@@ -64,14 +65,4 @@ struct InvitationSuccessView: View {
 
 #Preview {
     InvitationSuccessView(invitationId: 1)
-}
-
-struct ShareSheet: UIViewControllerRepresentable {
-    let items: [Any]
-
-    func makeUIViewController(context: Context) -> UIActivityViewController {
-        UIActivityViewController(activityItems: items, applicationActivities: nil)
-    }
-
-    func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
 }
