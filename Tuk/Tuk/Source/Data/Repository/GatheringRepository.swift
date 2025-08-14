@@ -14,6 +14,7 @@ protocol GatheringRepositoryInterface {
     func fetchGatheringDetail(id: Int) async throws -> GatheringDetailResponseDTO
     func joinGathering(id: Int) async throws
     func updateGathering(id: Int, request: GatheringUpdateRequestDTO) async throws
+    func fetchGatheringName(id: Int) async throws -> String
 }
 
 final class GatheringRepository: GatheringRepositoryInterface {
@@ -24,8 +25,7 @@ final class GatheringRepository: GatheringRepositoryInterface {
     }
 
     func fetchUserGatherings() async throws -> MyGatheringsResponseDTO {
-        let responseDTO = try await provider.asyncRequest(.fetchMyGatherings, type: MyGatheringsResponseDTO.self)
-        return responseDTO
+        try await provider.asyncRequest(.fetchMyGatherings, type: MyGatheringsResponseDTO.self)
     }
     
     func createGathering(_ request: GatheringCreateRequestDTO) async throws {
@@ -33,8 +33,7 @@ final class GatheringRepository: GatheringRepositoryInterface {
     }
 
     func fetchGatheringDetail(id: Int) async throws -> GatheringDetailResponseDTO {
-        let dto = try await provider.asyncRequest(.fetchGatheringDetail(id: id), type: GatheringDetailResponseDTO.self)
-        return dto
+        try await provider.asyncRequest(.fetchGatheringDetail(id: id), type: GatheringDetailResponseDTO.self)
     }
 
     func joinGathering(id: Int) async throws {
@@ -42,6 +41,15 @@ final class GatheringRepository: GatheringRepositoryInterface {
     }
 
     func updateGathering(id: Int, request: GatheringUpdateRequestDTO) async throws {
-        _ = try await provider.asyncRequest(.updateGathering(id: id, request: request), type: UpdateGatheringReponseDTO.self)
+        let _: UpdateGatheringReponseDTO = try await provider.asyncRequest(.updateGathering(id: id, request: request), type: UpdateGatheringReponseDTO.self)
+    }   
+
+    func fetchGatheringName(id: Int) async throws -> String {
+        let dto: GatheringNameResponseDTO = try await provider.asyncRequest(
+            .fetchGatheringName(id: id),
+            type: GatheringNameResponseDTO.self
+        )
+        return dto.data.gatheringName
     }
 }
+

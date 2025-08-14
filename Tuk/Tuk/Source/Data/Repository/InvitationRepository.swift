@@ -12,6 +12,8 @@ protocol InvitationRepositoryInterface {
         gatheringId: Int,
         request: InvitationProposalRequestDTO
     ) async throws -> Int
+    
+    func fetchInvitatioinPurposes() async throws -> InvitationPurposeResponseDTO
 }
 
 final class InvitationRepository: InvitationRepositoryInterface {
@@ -25,5 +27,9 @@ final class InvitationRepository: InvitationRepositoryInterface {
                       request: InvitationProposalRequestDTO) async throws -> Int {
         let dto: InvitationProposalResponseDTO = try await provider.asyncRequest(.sendProposal(gatheringId: gatheringId, request: request), type: InvitationProposalResponseDTO.self)
         return dto.proposalId
+    }
+    
+    func fetchInvitatioinPurposes() async throws -> InvitationPurposeResponseDTO {
+        try await provider.asyncRequest(.fetchInvitationPurposes, type: InvitationPurposeResponseDTO.self)
     }
 }

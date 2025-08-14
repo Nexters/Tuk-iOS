@@ -9,6 +9,8 @@ import Moya
 
 protocol MemberRepositoryInterface {
     func withdraw() async throws
+    func fetchMe() async throws -> MemberResponseDTO
+    func updateName(_ request: MemberUpdateRequestDTO) async throws -> MemberResponseDTO
 }
 
 final class MemberRepository: MemberRepositoryInterface {
@@ -20,5 +22,13 @@ final class MemberRepository: MemberRepositoryInterface {
     
     func withdraw() async throws {
         _ = try await provider.asyncRequest(.withdraw, type: EmptyResponseDTO.self)
+    }
+    
+    func fetchMe() async throws -> MemberResponseDTO {
+        try await provider.asyncRequest(.fetchMe, type: MemberResponseDTO.self)
+    }
+    
+    func updateName(_ request: MemberUpdateRequestDTO) async throws -> MemberResponseDTO {
+        try await provider.asyncRequest(.updateName(request), type: MemberResponseDTO.self)
     }
 }
