@@ -34,7 +34,7 @@ struct HomeView: View {
                     VStack {
                         Spacer()
                         if session.isLoggedIn && !(viewModel.gatherings.isEmpty) {
-                            JoinGroupSection(selectedGatheringId: $viewModel.selectedGatheringId, gatherings: viewModel.gatherings)
+                            JoinGroupSection(selectedGatheringIndex:  $invitationViewModel.selectedGatheringIndex, gatherings: viewModel.gatherings)
                                 .padding(.horizontal, 20)
                         } else {
                             CreateGroupSection()

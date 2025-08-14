@@ -24,10 +24,10 @@ class InvitationViewModel: ObservableObject {
         self.fetchUserGatheringsUseCase = fetchUserGatheringsUseCase
     }
     
-    func createInvitation() async {
+    func createInvitation() async -> Int {
         guard let index = selectedGatheringIndex, gatherings.indices.contains(index) else {
             // TODO: 에러처리
-            return
+            return 0
         }
         let gatheringId = gatherings[index].id
 
@@ -39,9 +39,12 @@ class InvitationViewModel: ObservableObject {
         let request = InvitationProposalRequestDTO(purpose: purpose)
         
         do {
-            try await createInvitationUseCase.execute(gatheringId: gatheringId, request: request)
+            let meetId = try await createInvitationUseCase.execute(gatheringId: gatheringId, request: request)
+            return meetId
         } catch {
-            // TODO: 에러 처리
+            // TODO: 에러 처리 (로그/토스트)
+            print("[Invitation] create failed:", error)
+            return 0
         }
     }
     

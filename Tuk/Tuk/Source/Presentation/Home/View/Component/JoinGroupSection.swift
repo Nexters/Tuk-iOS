@@ -9,7 +9,7 @@ import SwiftUI
 
 struct JoinGroupSection: View {
     @EnvironmentObject private var router: NavigationRouter
-    @Binding var selectedGatheringId: Int?
+    @Binding var selectedGatheringIndex: Int?
 
     let gatherings: [Gathering]
 
@@ -31,9 +31,9 @@ struct JoinGroupSection: View {
                     .frame(height: 1)
                     .foregroundColor(.white)
 
-                ForEach(gatherings) { gathering in
+                ForEach(Array(gatherings.enumerated()), id: \.element.id) { index, gathering in
                     GatheringCell(gathering: gathering) {
-                        selectedGatheringId = gathering.id
+                        selectedGatheringIndex = index
                         router.push(.groupDetail(gatheringId: gathering.id))
                     }
                 }

@@ -8,6 +8,13 @@
 import SwiftUI
 
 struct InvitationLinkView: View {
+    @ObservedObject var invitationViewModel: InvitationViewModel
+
+    init() {
+        let container = AppDIContainer.shared
+        self._invitationViewModel = ObservedObject(wrappedValue: container.resolve())
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             TUKNavigationBackBar(title: "모임 초대 링크")
@@ -16,7 +23,7 @@ struct InvitationLinkView: View {
                 Text("초대 링크를 통해 누군가 모임에 참여할 수 있요")
                     .font(.pretendard(.regular, size: 14))
                     .foregroundColor(.gray)
-                LinkContentView()
+                LinkContentView(gatheringId: invitationViewModel.gatherings[invitationViewModel.selectedGatheringIndex ?? 0].id)
                     .padding(.top, 15)
             }
             .padding(.top, 20)
@@ -29,9 +36,11 @@ struct InvitationLinkView: View {
 }
 
 private struct LinkContentView: View {
+    let gatheringId: Int
+    
     var body: some View {
         VStack(spacing: 15) {
-            Text("https://생성된url말줄임없이모두노출필요url말줄임.com")
+            Text("https://www.tuk.kr/invite/gathering/\(gatheringId)")
                 .font(.pretendard(.regular, size: 12))
                 .frame(maxWidth: .infinity)
 
