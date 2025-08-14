@@ -13,6 +13,7 @@ enum GatheringAPI {
     case fetchGatheringDetail(id: Int)
     case joinGathering(id: Int)
     case updateGathering(id: Int, request: GatheringUpdateRequestDTO)
+    case fetchGatheringName(id: Int)
 }
 
 extension GatheringAPI: TukTargetType {
@@ -24,12 +25,14 @@ extension GatheringAPI: TukTargetType {
             return "/api/v1/gatherings/\(id)/members"
         case .updateGathering(let id, _):
             return "/api/v1/gatherings/\(id)"
+        case .fetchGatheringName(let id):
+            return "/api/v1/gatherings/\(id)/name"
         }
     }
 
     var method: Moya.Method {
         switch self {
-        case .fetchMyGatherings, .fetchGatheringDetail:
+        case .fetchMyGatherings, .fetchGatheringDetail, .fetchGatheringName:
             return .get
         case .createGathering, .joinGathering:
             return .post
@@ -40,7 +43,7 @@ extension GatheringAPI: TukTargetType {
 
     var task: Task {
         switch self {
-        case .fetchMyGatherings, .fetchGatheringDetail, .joinGathering:
+        case .fetchMyGatherings, .fetchGatheringDetail, .joinGathering, .fetchGatheringName:
             return .requestPlain
         case .createGathering(let dto):
             return .requestJSONEncodable(dto)

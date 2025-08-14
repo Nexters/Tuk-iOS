@@ -10,6 +10,7 @@ import Moya
 enum AuthAPI {
     case appleLogin(request: AppleLoginRequestDTO)
     case refreshToken(request: RefreshTokenRequestDTO)
+    case updateDeviceToken(DeviceTokenUpdateRequestDTO)
 }
 
 extension AuthAPI: TukTargetType {
@@ -21,6 +22,8 @@ extension AuthAPI: TukTargetType {
             return "/api/v1/auth/login/apple"
         case .refreshToken:
             return "/api/v1/auth/refresh"
+        case .updateDeviceToken:
+            return "/api/v1/device/token"
         }
     }
 
@@ -30,11 +33,11 @@ extension AuthAPI: TukTargetType {
 
     var task: Task {
         switch self {
-        case .appleLogin(let request):
-            let body = request
+        case .appleLogin(let body):
             return .requestJSONEncodable(body)
-        case .refreshToken(let request):
-            let body = request
+        case .refreshToken(let body):
+            return .requestJSONEncodable(body)
+        case .updateDeviceToken(let body):
             return .requestJSONEncodable(body)
         }
     }
