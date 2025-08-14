@@ -8,7 +8,7 @@
 import Foundation
 
 protocol CreateInvitationUseCaseInterface {
-    func execute(gatheringId: Int, request: InvitationProposalRequestDTO) async throws
+    func execute(gatheringId: Int, request: InvitationProposalRequestDTO) async throws -> Int
 }
 
 final class CreateInvitationUseCase: CreateInvitationUseCaseInterface {
@@ -18,7 +18,7 @@ final class CreateInvitationUseCase: CreateInvitationUseCaseInterface {
         self.invitationRepository = repository
     }
     
-    func execute(gatheringId: Int, request: InvitationProposalRequestDTO) async throws {
+    func execute(gatheringId: Int, request: InvitationProposalRequestDTO) async throws -> Int {
         try await invitationRepository.sendProposal(gatheringId: gatheringId, request: request)
     }
 }

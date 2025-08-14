@@ -47,10 +47,10 @@ struct GroupDetailView: View {
                         sentCount: viewModel.detail?.sentProposalCount ?? 0,
                         receivedCount: viewModel.detail?.receivedProposalCount ?? 0,
                         sendAction: {
-                            router.push(.invitationManager(selectedIndex: 0))
+                            router.push(.receivedInvitesWeb(gatheringId: viewModel.detail?.id ?? 0))
                         },
                         receiveAction: {
-                            router.push(.invitationManager(selectedIndex: 1))
+                            router.push(.receivedInvitesWeb(gatheringId: viewModel.detail?.id ?? 0))
                         }
                     )
                     

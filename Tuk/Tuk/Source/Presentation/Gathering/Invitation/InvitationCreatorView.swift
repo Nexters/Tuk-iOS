@@ -41,9 +41,8 @@ struct InvitationCreatorView: View {
 
                 TUKButton(backgroundColor: buttonColor, cornerRadius: 15, action: {
                     Task {
-                        await invitationViewModel.createInvitation()
-                        NotificationCenter.default.post(name: .showToast, object: "제안이 성공적으로 생성되었습니다!")
-                        router.popToRoot()
+                        let meetId = await invitationViewModel.createInvitation()
+                        router.push(.invitationSuccessView(invitationId: meetId))
                     }
                 }) {
                     Text("제안하기")
