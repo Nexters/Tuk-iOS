@@ -49,6 +49,10 @@ enum Route: Hashable {
     case lastMeetingInput
     case meetingFrequencyInput(mode: FormMode)
     case receivedInvitaionView
+    case invitationSuccessView(invitationId: Int)
+    
+    // 웹뷰
+    case receivedInvitesWeb(gatheringId: Int)
 }
 
 extension Route {
@@ -90,6 +94,11 @@ extension Route {
         case .meetingFrequencyInput(let mode): MeetingFrequencyInputView(mode: mode)
                 .toolbar(.hidden, for: .navigationBar)
         case .receivedInvitaionView: ReceivedInvitaionView()
+                .toolbar(.hidden, for: .navigationBar)
+        case .invitationSuccessView(let invitationId): InvitationSuccessView(invitationId: invitationId)
+                .toolbar(.hidden, for: .navigationBar)
+        case .receivedInvitesWeb(gatheringId: let gatheringId):
+            ReceivedInvitesWebView(gatheringId: gatheringId)
                 .toolbar(.hidden, for: .navigationBar)
         }
     }
